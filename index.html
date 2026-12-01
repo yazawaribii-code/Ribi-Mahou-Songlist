@@ -1,525 +1,888 @@
 <!DOCTYPE html>
-<html lang="zh-TW"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>莉比醬的糰子點歌屋 🍡✩˚｡</title>
-    
-    <link rel="icon" href="Favicon.png" type="image/png">
+<html lang="zh-Hant-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>莉比醬的糰子點歌屋</title>
+  <meta name="description" content="魔法少女莉比醬的歌單～搜尋歌名或歌手，一鍵複製來點歌吧！">
+  <meta name="theme-color" content="#FFB6C1">
+  <link rel="icon" href="Favicon.png" type="image/png">
 
-    <style id="custom-css">
-        body { font-family: "Microsoft JhengHei", sans-serif; background: #fef1f5; color: #555; margin: 0; display: flex; height: 100vh; overflow: hidden; }
-        
-        #sidebar { 
-            width: 220px; 
-            background: #fff; 
-            height: 100vh; 
-            border-right: 1px solid #ffe0e9; 
-            padding: 25px 15px; 
-            box-sizing: border-box; 
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            transition: 0.3s;
-        }
-        
-        #main { 
-            flex: 1; 
-            height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            padding: 40px; 
-            box-sizing: border-box; 
-            overflow: hidden; 
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
 
-        .logo { color: #ff85a2; font-size: 22px; font-weight: bold; margin-bottom: 35px; display: block; border-bottom: 2px solid #ffe0e9; padding-bottom: 10px; text-align: center; }
-        
-        #mobile-toggle {
-            display: none;
-            background: #ffb6c1;
-            color: white;
-            border: none;
-            padding: 12px;
-            font-size: 18px;
-            cursor: pointer;
-            width: 100%;
-            text-align: center;
-            border-bottom: 2px solid #ffdeea;
-            font-weight: bold;
-            /* 移除手機版點擊時的系統預設藍色 */
-            -webkit-tap-highlight-color: transparent;
-            transition: background 0.1s;
-        }
+  <style>
+    :root {
+      --sakura: #FFA8BE;
+      --sakura-medium: #FF85A4;
+      --sakura-deep: #E85A7F;
+      --sakura-light: #FFF0F4;
+      --cream: #FFF9FB;
+      --cocoa: #5A3E46;
+      --cocoa-light: #8A6A73;
+      --muted: #A9838F;
+      --line: #FFD6E0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: #FFF4F7; color: var(--cocoa);
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      overflow-x: hidden; -webkit-tap-highlight-color: transparent;
+    }
+    /* 夢幻背景（跟官網同款） */
+    body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    body::before {
+      background:
+        radial-gradient(60vmax 45vmax at 8% 6%, rgba(255,196,221,.85), transparent 62%),
+        radial-gradient(55vmax 45vmax at 95% 12%, rgba(255,221,230,.8), transparent 60%),
+        radial-gradient(50vmax 40vmax at 85% 88%, rgba(255,200,220,.7), transparent 62%),
+        radial-gradient(55vmax 45vmax at 10% 92%, rgba(255,226,236,.75), transparent 60%),
+        linear-gradient(160deg, #FFF1F7 0%, #FFF0F4 45%, #FFF5F8 100%);
+    }
+    body::after {
+      opacity: .9;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23FFFFFF'%3E%3Cpath d='M40 30l2.2 7.8 7.8 2.2-7.8 2.2L40 50l-2.2-7.8L30 40l7.8-2.2z'/%3E%3Cpath d='M190 150l1.6 5.4 5.4 1.6-5.4 1.6-1.6 5.4-1.6-5.4-5.4-1.6 5.4-1.6z'/%3E%3C/g%3E%3Cg fill='%23FFB8CF'%3E%3Cpath d='M150 60l1.4 4.6 4.6 1.4-4.6 1.4-1.4 4.6-1.4-4.6-4.6-1.4 4.6-1.4z'/%3E%3Cpath d='M70 200l1.8 6.2 6.2 1.8-6.2 1.8-1.8 6.2-1.8-6.2-6.2-1.8 6.2-1.8z'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Ccircle cx='95' cy='40' r='1.6'/%3E%3Ccircle cx='210' cy='95' r='1.2'/%3E%3Ccircle cx='20' cy='130' r='1.4'/%3E%3Ccircle cx='160' cy='225' r='1.5'/%3E%3C/g%3E%3Cg fill='%23FFC2D6'%3E%3Ccircle cx='60' cy='100' r='1.3'/%3E%3Ccircle cx='125' cy='180' r='1'/%3E%3Ccircle cx='235' cy='250' r='1.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 260px 260px;
+      filter: drop-shadow(0 0 2px rgba(255,255,255,.9));
+    }
 
-        /* ✨ 修正：手機版按下去時變成妳指定的粉紅色 #ff80a0 */
-        #mobile-toggle:active {
-            background: #ff80a0;
-        }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; position: relative; z-index: 1; }
 
-        nav { flex: 1; }
-        nav ul { list-style: none; padding: 0; margin: 0; }
-        nav li { 
-            padding: 18px 10px; 
-            cursor: pointer; 
-            margin-bottom: 12px; 
-            transition: 0.3s; 
-            font-size: 16px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            color: #ff85a2;
-            background: #fff;
-            clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
-            -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 50% 100%, 0% 85%);
-        }
-        
-        nav li:hover, nav li.active { 
-            background: #ff85a2; 
-            color: white; 
-        }
+    /* ===== 頂部 ===== */
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .logo-link { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .logo-link img { height: 96px; width: auto; max-width: 60vw; -webkit-user-drag: none; }
+    .logo-fallback { font-weight: 900; font-size: 30px; color: var(--sakura-deep); letter-spacing: .05em; }
+    .home-btn {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap;
+      font-weight: 900; font-size: 13px; color: var(--sakura-deep);
+      background: rgba(255,255,255,.92); border: 1.5px solid #FFC2D4; padding: 8px 14px; border-radius: 999px;
+      box-shadow: 0 4px 12px -4px rgba(232,90,127,.25); transition: .2s;
+    }
+    .home-btn:hover { background: #FF8FB1; color: #fff; border-color: #FF8FB1; transform: translateY(-2px); }
 
-        .artist-tabs { 
-            display: flex; 
-            flex-wrap: nowrap;
-            gap: 10px; 
-            margin-bottom: 20px; 
-            border-bottom: 2px solid #ffe0e9; 
-            padding-bottom: 15px; 
-            overflow-x: auto;
-            white-space: nowrap;
-        }
-        .artist-tabs::-webkit-scrollbar { height: 6px; }
-        .artist-tabs::-webkit-scrollbar-thumb { background: #ffdeea; border-radius: 10px; }
+    .kawaii-card {
+      background: rgba(255,249,251,.95);
+      border: 2px solid var(--line); border-radius: 24px;
+      box-shadow: 0 10px 28px -6px rgba(255,168,190,.35), 0 4px 10px -2px rgba(232,90,127,.12);
+    }
 
-        .tab { padding: 8px 18px; background: white; border: 1px solid #ffb6c1; border-radius: 20px; cursor: pointer; color: #ff85a2; font-size: 14px; transition: 0.3s; flex-shrink: 0; }
-        .tab:hover, .tab.active { background: #ffb6c1; color: white; }
-        .tab-count { font-size: 11px; margin-left: 5px; opacity: 0.8; }
+    .hero { position: relative; overflow: hidden; padding: 26px 26px 22px; }
+    .magic-circle { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; color: rgba(255,168,190,.28); pointer-events: none; animation: spin 28s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--sakura-light); border: 1px solid var(--sakura); color: var(--sakura-deep);
+      font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+    }
+    .hero h1 { margin: 12px 0 4px; font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: -.01em; line-height: 1.2; position: relative; }
+    .hero h1 .hl { color: var(--sakura-deep); }
+    .hero .sub { margin: 14px 0 0; font-weight: 700; color: var(--sakura-medium); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: relative; }
+    .kao { background: #fff; border: 1px solid rgba(255,168,190,.6); padding: 1px 12px; border-radius: 999px; font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; position: relative; }
+    .stat { background: rgba(255,240,244,.8); border: 1px solid rgba(255,168,190,.5); border-radius: 16px; padding: 10px 6px; text-align: center; }
+    .stat b { display: block; font-size: 22px; color: var(--sakura-deep); font-weight: 900; line-height: 1.1; }
+    .stat span { font-size: 12px; color: var(--cocoa-light); font-weight: 700; }
 
-        .song-table-wrapper { 
-            flex: 1; 
-            overflow-y: auto; 
-            background: #fff; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.1); 
-        }
+    /* ===== 搜尋列（黏在上方） ===== */
+    .search-zone {
+      position: sticky; top: 0; z-index: 30; margin: 18px -16px 0; padding: 12px 16px 10px;
+      background: linear-gradient(180deg, rgba(255,244,247,.97) 75%, rgba(255,244,247,0));
+    }
+    .search-row { display: flex; gap: 10px; align-items: stretch; }
+    .search-box {
+      flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0;
+      background: #fff; border: 2px solid #FFC2D4; border-radius: 999px; padding: 0 8px 0 18px;
+      box-shadow: 0 6px 18px -8px rgba(232,90,127,.35); transition: border-color .2s, box-shadow .2s;
+    }
+    .search-box:focus-within { border-color: var(--sakura-deep); box-shadow: 0 0 0 4px rgba(255,168,190,.3); }
+    .search-box .wand { color: var(--sakura-medium); flex-shrink: 0; }
+    .search-box input {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit;
+      font-size: 16px; font-weight: 700; color: var(--cocoa); padding: 13px 0;
+    }
+    .search-box input::placeholder { color: #C9A7B2; font-weight: 500; }
+    .kbd { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-weight: 700; }
+    .clear-btn {
+      display: none; border: 0; background: var(--sakura-light); color: var(--sakura-deep); font-weight: 900;
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; flex-shrink: 0;
+    }
+    .search-box.has-text .clear-btn { display: block; }
+    .search-box.has-text .kbd { display: none; }
+    .random-btn {
+      flex-shrink: 0; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 14px; color: #fff;
+      background: linear-gradient(135deg, #FF85A4 0%, #E85A7F 100%); padding: 0 18px; border-radius: 999px;
+      box-shadow: 0 6px 16px -6px rgba(232,90,127,.6); transition: transform .2s; white-space: nowrap;
+    }
+    .random-btn:hover { transform: translateY(-2px) rotate(-1deg); }
+    .random-btn:active { transform: scale(.96); }
 
-        .song-table { width: 100%; border-collapse: collapse; min-width: 300px; }
-        .song-table th { background: #ffb6c1; color: white; padding: 15px; text-align: left; position: sticky; top: 0; z-index: 10; }
-        .song-table td { padding: 15px; border-bottom: 1px solid #fef1f5; }
-        
-        .btn-group { display: flex; gap: 8px; align-items: center; }
-        .copy-btn, .del-btn { 
-            border: none; 
-            padding: 6px 15px; 
-            border-radius: 20px; 
-            cursor: pointer; 
-            font-size: 13px; 
-            white-space: nowrap; 
-            min-width: 60px; 
-            transition: 0.3s;
-            font-weight: bold;
-        }
-        .copy-btn { background: #ff85a2; color: white; }
-        .copy-btn:hover { background: #ff6b8d; }
-        .del-btn { background: #ffb6c1; color: white; display: none; }
-        .del-btn:hover { background: #ffa0b0; }
+    .cat-row { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    .cat-row::-webkit-scrollbar { display: none; }
+    .cat {
+      flex-shrink: 0; border: 1.5px solid #F7BFD0; background: rgba(255,255,255,.95); color: var(--cocoa);
+      font: inherit; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: .2s;
+    }
+    .cat small { color: var(--muted); font-weight: 700; margin-left: 3px; }
+    .cat:hover { border-color: var(--sakura-deep); }
+    .cat.active { background: var(--sakura-deep); border-color: var(--sakura-deep); color: #fff; box-shadow: 0 4px 12px rgba(232,90,127,.3); }
+    .cat.active small { color: rgba(255,255,255,.85); }
 
-        .pagination-container { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px; padding-bottom: 20px; }
-        .page-info { font-size: 14px; color: #ff85a2; font-weight: bold; }
-        .pagination { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-        .page-btn { padding: 8px 15px; background: white; border: 1px solid #ffb6c1; border-radius: 8px; cursor: pointer; color: #ff85a2; transition: 0.3s; }
-        .page-btn:hover, .page-btn.active { background: #ffb6c1; color: white; }
+    /* ===== 歌手篩選 ===== */
+    .artist-zone { margin-top: 14px; }
+    .artist-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px; }
+    .artist-head h2 { margin: 0; font-size: 15px; font-weight: 900; color: var(--cocoa); }
+    .artist-head h2 span { color: #FF8FB1; }
+    .toggle-artists { border: 0; background: none; color: var(--sakura-deep); font: inherit; font-weight: 900; font-size: 13px; cursor: pointer; }
+    .artist-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; max-height: 76px; overflow: hidden; transition: max-height .35s ease; }
+    .artist-chips.open { max-height: 1200px; }
+    .chip {
+      border: 1px solid rgba(255,168,190,.7); background: rgba(255,240,244,.85); color: var(--cocoa);
+      font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: .2s;
+    }
+    .chip small { color: var(--muted); margin-left: 2px; }
+    .level-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .chip .stars { font-size: 12px; }
+    .chip.active .stars .on { color: #fff; text-shadow: none; }
+    .chip.active .stars .off { color: rgba(255,255,255,.45); }
+    .chip:hover { background: #fff; border-color: var(--sakura-deep); }
+    .chip.active { background: var(--sakura); color: #fff; border-color: var(--sakura); }
+    .chip.active small { color: #fff; }
 
-        #edit-panel { 
-            display: none; position: fixed; top: 0; right: 0; width: 420px; height: 100%; 
-            background: rgba(255, 245, 247, 0.98); backdrop-filter: blur(10px); color: #8a6d75; 
-            padding: 25px; box-sizing: border-box; z-index: 1000; border-left: 2px solid #ffdeea; overflow-y: auto;
-        }
+    /* ===== 歌曲列表 ===== */
+    .result-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 4px 10px; flex-wrap: wrap; }
+    .result-bar { scroll-margin-top: 130px; }
+    .result-info { font-size: 14px; font-weight: 700; color: var(--cocoa-light); }
+    .result-info b { color: var(--sakura-deep); font-size: 16px; }
+    .sort-select {
+      font: inherit; font-size: 13px; font-weight: 700; color: var(--cocoa); background: #fff;
+      border: 1.5px solid #F7BFD0; border-radius: 999px; padding: 6px 12px; cursor: pointer; outline: none;
+    }
+    .song-list { list-style: none; margin: 0; padding: 8px; }
+    .song {
+      display: flex; align-items: center; gap: 12px; padding: 12px 12px; border-radius: 16px;
+      transition: background .2s;
+    }
+    .song + .song { border-top: 1px dashed #FFE0E9; }
+    .song:hover { background: rgba(255,240,244,.9); }
+    .song.flash { animation: flash 1.6s ease; }
+    @keyframes flash { 0%, 60% { background: #FFD6E0; box-shadow: 0 0 0 3px #FF8FB1 inset; } 100% { background: transparent; } }
+    .song-no { width: 28px; flex-shrink: 0; text-align: center; font-size: 12px; font-weight: 900; color: #F4A6BF; }
+    .song-main { flex: 1; min-width: 0; }
+    .song-name { font-weight: 900; font-size: 16px; color: var(--cocoa); overflow-wrap: anywhere; line-height: 1.35; }
+    .song-meta { margin-top: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+    .song-artist { font-weight: 700; color: var(--cocoa-light); overflow-wrap: anywhere; }
+    .cat-tag { font-size: 11px; font-weight: 900; padding: 1px 8px; border-radius: 999px; background: var(--sakura-light); color: var(--sakura-deep); border: 1px solid rgba(255,168,190,.6); white-space: nowrap; }
+    .stars { display: inline-flex; align-items: center; gap: 1px; font-size: 13px; line-height: 1; letter-spacing: 0; white-space: nowrap; }
+    .stars .on { color: #FF8FB1; text-shadow: 0 0 4px rgba(255,143,177,.45); }
+    .stars .off { color: #FFDCE6; }
+    .stars button { border: 0; background: none; padding: 2px 1px; font: inherit; font-size: 16px; cursor: pointer; line-height: 1; transition: transform .15s; }
+    .stars button:hover { transform: scale(1.3); }
+    .src-tag { font-size: 12px; font-weight: 700; color: #9B6BD6; background: #F7F0FF; border: 1px solid #E4D2FA; padding: 1px 9px; border-radius: 999px; overflow-wrap: anywhere; }
+    .cat-tag.practice { background: #F3EAFF; color: #9B6BD6; border-color: #DCC6F7; }
+    mark { background: linear-gradient(transparent 45%, #FFD1DF 45%); color: inherit; padding: 0 1px; border-radius: 3px; }
+    .song-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .copy-btn {
+      border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 13px; color: #fff;
+      background: var(--sakura-medium); padding: 8px 16px; border-radius: 999px; transition: .2s; white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--sakura-deep); transform: translateY(-1px); }
+    .copy-btn.done {
+      background: linear-gradient(135deg, #FFB3D1 0%, #C9A0FF 100%);
+      box-shadow: 0 0 0 3px rgba(201,160,255,.25), 0 4px 12px rgba(201,160,255,.45);
+      animation: copied-pop .4s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes copied-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
+    .edit-btn, .del-btn {
+      display: none; border: 1.5px solid #F7BFD0; background: #fff; cursor: pointer; border-radius: 999px;
+      height: 34px; padding: 0 12px; font: inherit; font-weight: 700; font-size: 13px; color: var(--cocoa-light);
+    }
+    body.edit-mode .edit-btn, body.edit-mode .del-btn { display: inline-block; }
 
-        .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #ff85a2;
-            color: white;
-            padding: 12px 25px;
-            border-radius: 30px;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.4);
-            z-index: 9999;
-            animation: fadeInOut 2s ease forwards;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-            width: max-content;
-            max-width: 90vw;
-        }
+    .pager { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px 0 4px; flex-wrap: wrap; }
+    .pager:empty { display: none; }
+    .pg-btn {
+      min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-weight: 900; font-size: 14px; color: var(--sakura-deep);
+      background: rgba(255,255,255,.95); border: 1.5px solid #F7BFD0; transition: .2s;
+    }
+    .pg-btn:hover:not(:disabled) { border-color: var(--sakura-deep); transform: translateY(-1px); }
+    .pg-btn.active { background: var(--sakura-deep); border-color: var(--sakura-deep); color: #fff; box-shadow: 0 4px 12px rgba(232,90,127,.3); }
+    .pg-btn:disabled { opacity: .35; cursor: default; }
+    .pg-btn.nav { padding: 0 16px; }
+    .pg-dots { color: #F4A6BF; font-weight: 900; padding: 0 2px; }
+    .pg-info { width: 100%; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    @media (max-width: 640px) { .pg-btn { min-width: 36px; height: 38px; padding: 0 10px; } .pg-btn.nav { padding: 0 12px; } }
+    .empty { text-align: center; padding: 40px 16px; color: var(--cocoa-light); font-weight: 700; }
+    .empty .big { font-size: 42px; margin-bottom: 8px; }
+    .empty button { margin-top: 12px; }
 
-        @keyframes fadeInOut {
-            0% { opacity: 0; transform: translate(-50%, -20px); }
-            15% { opacity: 1; transform: translate(-50%, 0); }
-            85% { opacity: 1; transform: translate(-50%, 0); }
-            100% { opacity: 0; transform: translate(-50%, -10px); }
-        }
+    footer { text-align: center; margin-top: 28px; font-size: 12px; color: #AF8A96; font-family: 'Noto Sans TC', sans-serif; line-height: 1.8; }
+    footer a { color: #FF5F96; text-decoration: none; }
 
-        @media screen and (max-width: 768px) {
-            body { flex-direction: column; height: auto; overflow: auto; }
-            #mobile-toggle { display: block; }
-            #sidebar { 
-                width: 100%; 
-                height: 0; 
-                padding: 0 15px;
-                overflow: hidden; 
-                border-right: none;
-                background: #fffafb; 
-                border-bottom: 2px solid #ffdeea;
-                position: relative;
-            }
-            #sidebar.open { height: auto; padding: 20px 15px; }
-            .logo { display: none; }
-            #main { padding: 20px 15px; height: auto; overflow: visible; }
-            .song-table th, .song-table td { padding: 10px 8px; font-size: 14px; }
-            .song-table-wrapper { overflow-x: auto; }
-            #edit-panel { width: 100%; }
-            nav li { padding: 12px 10px; margin-bottom: 8px; }
-        }
+    /* 回到最上方 */
+    #back-to-top {
+      position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid #FFC2D4; background: rgba(255,255,255,.92); color: var(--sakura-deep); font-weight: 900;
+      cursor: pointer; box-shadow: 0 4px 12px -4px rgba(232,90,127,.3);
+      opacity: 0; visibility: hidden; transform: translateY(10px); transition: .3s;
+    }
+    #back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+    #back-to-top:hover { background: #FF8FB1; color: #fff; }
 
-        .edit-section { background: white; padding: 15px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #ffecf1; }
-        .edit-section h3 { margin-top: 0; color: #ff85a2; font-size: 16px; border-bottom: 1px dashed #ffc0d0; padding-bottom: 5px; }
-        input[type="text"], textarea, select { width: 100%; background: #fff; border: 2px solid #ffdeea; padding: 10px; border-radius: 10px; margin-bottom: 10px; box-sizing: border-box; }
-        .save-btn { background: linear-gradient(135deg, #ff9aa2 0%, #ffb6c1 100%); color: white; border: none; padding: 15px; width: 100%; border-radius: 30px; cursor: pointer; font-weight: bold; }
-        .close-btn { background: #eee; color: #777; border: none; padding: 5px 15px; border-radius: 10px; cursor: pointer; float: right; font-size: 12px; }
-    </style><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script></head><body><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script>
-<input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script><input type="hidden" id="_o_dbjbempljhcmhlfpfacalomonjpalpko" data-inspect-config="7"><script type="text/javascript" src="chrome-extension://dbjbempljhcmhlfpfacalomonjpalpko/scripts/inspector.js"></script>
+    /* Toast */
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 9999;
+      background: linear-gradient(135deg, #FF8FB1 0%, #C9A0FF 100%); color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 14px;
+      border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 18px rgba(201,120,220,.35); max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      animation: toast 2s ease forwards; pointer-events: none;
+    }
+    @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -16px); } 12%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
 
+    /* 複製時的星星特效 */
+    .spark { position: fixed; z-index: 9998; pointer-events: none; width: var(--s); height: var(--s); background: var(--c); border-radius: 50%; box-shadow: 0 0 6px #fff;
+      animation: spark .8s cubic-bezier(.15,.7,.35,1) forwards; }
+    @keyframes spark { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(160deg); opacity: 0; } }
 
-<button id="mobile-toggle" onclick="toggleSidebar()"> 🩷歌曲清單切換✨ </button>
+    /* 魔法抽歌彈窗 */
+    .modal-bg { position: fixed; inset: 0; z-index: 100; background: rgba(90,62,70,.35); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal { position: relative; overflow: hidden; width: 100%; max-width: 380px; text-align: center; padding: 30px 24px 24px; animation: pop .45s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .modal .magic-circle { right: auto; left: 50%; top: 50%; margin: -150px 0 0 -150px; color: rgba(255,168,190,.22); }
+    .modal .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .2em; color: var(--sakura-deep); position: relative; }
+    .modal .pick-name { font-size: 26px; font-weight: 900; margin: 12px 0 4px; overflow-wrap: anywhere; position: relative; }
+    .modal .pick-artist { color: var(--cocoa-light); font-weight: 700; position: relative; }
+    .modal .pick-source { color: #9B6BD6; font-weight: 700; font-size: 14px; margin-top: 4px; position: relative; }
+    .modal .pick-source:empty { display: none; }
+    .modal .pick-stars { margin-top: 8px; position: relative; }
+    .modal .pick-stars .stars { font-size: 20px; }
+    .modal-btns { display: flex; gap: 10px; justify-content: center; margin-top: 20px; position: relative; flex-wrap: wrap; }
+    .ghost-btn { border: 1.5px solid #F7BFD0; background: #fff; color: var(--sakura-deep); font: inherit; font-weight: 900; font-size: 14px; padding: 9px 18px; border-radius: 999px; cursor: pointer; }
+    .modal .copy-btn { font-size: 14px; padding: 10px 22px; }
 
-<div id="sidebar">
-    <span class="logo">Ribi♡Music</span>
-    <nav>
-        <ul id="menu">
-            <li onclick="changeCategory('jp', this)" class="">日語｜J-Pop Archive</li>
-            <li onclick="changeCategory('cn', this)">華語｜C-Pop Selection</li>
-            <li onclick="changeCategory('tw', this)">台語｜Local Classics</li> 
-            <li onclick="changeCategory('practice', this)" class="active">練習中 · 敬請期待</li>
-        </ul>
-    </nav>
+    /* ===== 編輯後台（?edit） ===== */
+    #edit-fab { display: none; position: fixed; left: 16px; bottom: 16px; z-index: 50; }
+    body.edit-mode #edit-fab { display: block; }
+    #edit-fab button { border: 0; background: var(--sakura-deep); color: #fff; font: inherit; font-weight: 900; padding: 12px 18px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 16px rgba(232,90,127,.45); }
+    #edit-panel {
+      position: fixed; top: 0; right: 0; z-index: 200; width: 400px; max-width: 100%; height: 100%;
+      background: rgba(255,245,247,.98); backdrop-filter: blur(10px); border-left: 2px solid var(--line);
+      padding: 22px; overflow-y: auto; transform: translateX(105%); transition: transform .35s cubic-bezier(.22,.9,.3,1);
+    }
+    #edit-panel.open { transform: none; }
+    #edit-panel h2 { margin: 0 0 14px; color: var(--sakura-deep); font-size: 20px; }
+    .panel-close { float: right; }
+    .edit-section { background: #fff; padding: 16px; border-radius: 18px; margin-bottom: 16px; border: 1px solid #FFECF1; }
+    .edit-section h3 { margin: 0 0 10px; color: var(--sakura-medium); font-size: 15px; border-bottom: 1px dashed #FFC0D0; padding-bottom: 6px; }
+    .edit-section input, .edit-section select, .edit-section textarea {
+      width: 100%; font: inherit; font-size: 15px; background: #fff; border: 2px solid var(--line); padding: 10px 12px; border-radius: 12px; margin-bottom: 10px; outline: none; color: var(--cocoa);
+    }
+    .edit-section input:focus, .edit-section select:focus { border-color: var(--sakura-medium); }
+    .edit-section textarea { height: 90px; font-size: 12px; font-family: monospace; }
+    .save-btn { width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; color: #fff; padding: 12px; border-radius: 999px; background: linear-gradient(135deg, #FF9AA2 0%, #FF85A4 100%); margin-bottom: 8px; }
+    .save-btn.alt { background: #fff; color: var(--sakura-deep); border: 1.5px solid #F7BFD0; }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 4px 0 0; }
+    .draft-note { display: none; background: #FFF6D9; border: 1px solid #FFE08A; color: #8A6A1F; font-size: 13px; font-weight: 700; padding: 10px 12px; border-radius: 12px; margin-bottom: 14px; line-height: 1.5; }
+    .draft-note.show { display: block; }
+
+    @media (max-width: 640px) {
+      .wrap { padding-top: 14px; }
+      .logo-link img { height: 68px; }
+      .hero { padding: 20px 18px 18px; }
+      .magic-circle { width: 220px; height: 220px; right: -70px; top: -70px; }
+      .stats { gap: 6px; }
+      .stat { padding: 8px 2px; }
+      .stat b { font-size: 18px; }
+      .stat span { font-size: 11px; }
+      .random-btn { padding: 0 14px; font-size: 13px; }
+      
+      .kbd { display: none; }
+      .song { padding: 11px 6px; gap: 8px; }
+      .song-no { display: none; }
+      .song-name { font-size: 15px; }
+      .copy-btn { padding: 8px 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .magic-circle, .spark { animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="top-bar">
+    <a class="logo-link" href="https://vtuber.ribimahou.com/" title="回到莉比醬官網">
+      <img src="https://cdn.jsdelivr.net/gh/yazawaribii-code/RibiPortfolio@main/portfolio/Ribi/Ribi-logo.gif" alt="魔法少女莉比醬" onerror="this.outerHTML='&lt;span class=&quot;logo-fallback&quot;&gt;Ribi Music&lt;/span&gt;'">
+    </a>
+    <a class="home-btn" href="https://vtuber.ribimahou.com/">官方網站</a>
+  </div>
+
+  <section class="kawaii-card hero">
+    <svg class="magic-circle" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"></circle>
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.5"></circle>
+      <polygon points="100,15 173,142 27,142" stroke="currentColor" stroke-width="1.5"></polygon>
+      <polygon points="100,185 173,58 27,58" stroke="currentColor" stroke-width="1.5"></polygon>
+    </svg>
+    <span class="badge">糰子點歌屋 • Ribi Music</span>
+    <p class="sub">找到想聽的歌，按「複製」貼到聊天室點歌囉 <span class="kao">٩(*' ' *)✨</span></p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="search-zone">
+    <div class="search-row">
+      <label class="search-box" id="search-box">
+        <svg class="wand" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="搜尋歌名、歌手或動畫…" autocomplete="off" enterkeyhint="search" aria-label="搜尋歌曲">
+        <span class="kbd">/</span>
+        <button class="clear-btn" id="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+      </label>
+      <button class="random-btn" id="random-btn" type="button" title="從目前清單隨機抽一首">隨機抽歌</button>
+    </div>
+    <div class="cat-row" id="cat-row" role="tablist"></div>
+  </div>
+
+  <div class="artist-zone" id="level-zone">
+    <div class="artist-head">
+      <h2>依熟練度篩選</h2>
+    </div>
+    <div class="level-chips" id="level-chips"></div>
+  </div>
+
+  <div class="result-bar">
+    <div class="result-info" id="result-info"></div>
+    <select class="sort-select" id="sort-select" aria-label="排序方式">
+      <option value="default">預設順序</option>
+      <option value="newest">最新加入</option>
+      <option value="name">依歌名</option>
+      <option value="artist">依歌手</option>
+      <option value="source">依作品</option>
+      <option value="stars">依熟練度（高→低）</option>
+    </select>
+  </div>
+
+  <div class="kawaii-card">
+    <ul class="song-list" id="song-list"></ul>
+  </div>
+  <nav class="pager" id="pager" aria-label="換頁"></nav>
+
+  <footer>
+    <div>點歌前記得看一下規則喔～歌單會持續更新 </div>
+    <div>© 魔法少女莉比醬 ・ <a href="https://vtuber.ribimahou.com/">vtuber.ribimahou.com</a></div>
+  </footer>
 </div>
 
-<div id="main">
-    <h1 id="category-title" style="font-size: 24px; color: #ff85a2; margin-top: 0;">練習中 · 敬請期待</h1>
-    <div class="artist-tabs" id="artist-tabs"><div class="tab active" onclick="setArtist('ALL')">全部 <span class="tab-count">(3)</span></div><div class="tab " onclick="setArtist('Changin` My Life')">Changin` My Life <span class="tab-count">(1)</span></div><div class="tab " onclick="setArtist('名偵探光之美少女')">名偵探光之美少女 <span class="tab-count">(1)</span></div><div class="tab " onclick="setArtist('Lia')">Lia <span class="tab-count">(1)</span></div></div>
-    <div class="song-table-wrapper">
-        <table class="song-table">
-            <thead>
-                <tr>
-                    <th>歌曲名稱</th>
-                    <th>演唱 / 來源</th>
-                    <th style="width: 80px;">功能</th>
-                </tr>
-            </thead>
-            <tbody id="song-list-body"><tr>
-                <td>ETERNAL SNOW</td>
-                <td>Changin` My Life</td>
-                <td>
-                    <div class="btn-group">
-                        <button class="copy-btn" onclick="copy('ETERNAL SNOW')">複製</button>
-                        <button class="del-btn" style="display: block" onclick="deleteSong(68)">刪除</button>
-                    </div>
-                </td>
-            </tr><tr>
-                <td>なぜ? 謎?! ANSWER</td>
-                <td>名偵探光之美少女</td>
-                <td>
-                    <div class="btn-group">
-                        <button class="copy-btn" onclick="copy('なぜ? 謎?! ANSWER')">複製</button>
-                        <button class="del-btn" style="display: block" onclick="deleteSong(71)">刪除</button>
-                    </div>
-                </td>
-            </tr><tr>
-                <td>時を刻む唄</td>
-                <td>Lia</td>
-                <td>
-                    <div class="btn-group">
-                        <button class="copy-btn" onclick="copy('時を刻む唄')">複製</button>
-                        <button class="del-btn" style="display: block" onclick="deleteSong(81)">刪除</button>
-                    </div>
-                </td>
-            </tr></tbody>
-        </table>
+<button id="back-to-top" type="button" aria-label="回到最上方">▲</button>
+
+<!-- 魔法抽歌彈窗 -->
+<div class="modal-bg" id="pick-modal" role="dialog" aria-modal="true" aria-label="魔法抽歌結果">
+  <div class="kawaii-card modal">
+    <svg class="magic-circle" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"></circle>
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.5"></circle>
+      <polygon points="100,15 173,142 27,142" stroke="currentColor" stroke-width="1.5"></polygon>
+      <polygon points="100,185 173,58 27,58" stroke="currentColor" stroke-width="1.5"></polygon>
+    </svg>
+    <div class="eyebrow">MAGIC PICK</div>
+    <div class="pick-name" id="pick-name"></div>
+    <div class="pick-artist" id="pick-artist"></div>
+    <div class="pick-source" id="pick-source"></div>
+    <div class="pick-stars" id="pick-stars"></div>
+    <div class="modal-btns">
+      <button class="ghost-btn" id="pick-again" type="button">再抽一次</button>
+      <button class="copy-btn" id="pick-copy" type="button">複製歌名</button>
     </div>
-    <div class="pagination-container">
-        <div class="page-info" id="page-info">第 1 / 1 頁 (共 3 首歌)</div>
-        <div class="pagination" id="pagination"></div>
-    </div>
+  </div>
 </div>
 
-<div id="edit-panel" style="display: none;">
-    <button class="close-btn" onclick="document.getElementById('edit-panel').style.display='none'">❌ 關閉後台</button>
-    <h2 style="color: #ff85a2;">魔法管理後台</h2>
-    <div class="edit-section">
-        <h3>快速新增歌曲</h3>
-        <input type="text" id="new-song-name" placeholder="歌曲名稱...">
-        <input type="text" id="new-song-artist" placeholder="演唱者或來源...">
-        <select id="new-song-lang">
-            <option value="jp">日文歌</option>
-            <option value="cn">中文歌</option>
-            <option value="tw">台語歌</option> 
-            <option value="practice">練歌清單</option>
-        </select>
-        <button class="save-btn" style="padding: 10px;" onclick="addNewSong()">✨ 加入並儲存</button>
-    </div>
-    <div class="edit-section">
-        <h3>一鍵備份 HTML：</h3>
-        <button class="copy-btn" style="width:100%; margin-bottom:10px;" onclick="copyFullHTML()">📋 複製全網頁代碼</button>
-        <textarea id="full-code-editor" readonly="" onclick="this.select()"></textarea>
-    </div>
-    <button class="save-btn" onclick="saveToBrowser()">💾 儲存至瀏覽器</button>
-</div>
+<!-- ===== 編輯後台：網址加上 ?edit 才會出現 ===== -->
+<div id="edit-fab"><button type="button" id="open-panel">魔法後台</button></div>
+<aside id="edit-panel" aria-label="魔法管理後台">
+  <button class="ghost-btn panel-close" id="close-panel" type="button">✕ 關閉</button>
+  <h2>魔法管理後台</h2>
+  <div class="draft-note" id="draft-note">目前顯示的是「瀏覽器裡的草稿」。改完記得按下面的「下載 index.html」，上傳到網站後大家才看得到喔！</div>
+
+  <div class="edit-section">
+    <h3 id="form-title">新增歌曲</h3>
+    <input type="text" id="f-name" placeholder="歌曲名稱…">
+    <input type="text" id="f-artist" placeholder="演唱者…" list="artist-list">
+    <datalist id="artist-list"></datalist>
+    <input type="text" id="f-source" placeholder="作品 / 動畫名稱（可不填）" list="source-list">
+    <datalist id="source-list"></datalist>
+    <select id="f-lang"></select>
+    <select id="f-stars">
+      <option value="5">★★★★★ 熟練度 5</option>
+      <option value="4">★★★★☆ 熟練度 4</option>
+      <option value="3" selected="">★★★☆☆ 熟練度 3</option>
+      <option value="2">★★☆☆☆ 熟練度 2</option>
+      <option value="1">★☆☆☆☆ 熟練度 1</option>
+    </select>
+    <button class="save-btn" id="f-submit" type="button">加入歌單</button>
+    <button class="save-btn alt" id="f-cancel" type="button" style="display:none">取消編輯</button>
+    <p class="hint">「作品 / 動畫」填了之後也能被搜尋到喔！在歌曲右邊按「編輯」可以修改、按「刪除」可以刪除。直接點歌曲旁邊的星星也能改熟練度。每次修改都會自動存成瀏覽器草稿。</p>
+  </div>
+
+  <div class="edit-section">
+    <h3>發佈到網站</h3>
+    <button class="save-btn" id="download-html" type="button">下載 index.html</button>
+    <button class="save-btn alt" id="copy-html" type="button">複製全網頁代碼</button>
+    <textarea id="code-out" readonly="" placeholder="按上面的按鈕後，代碼會出現在這裡"></textarea>
+    <button class="save-btn alt" id="discard-draft" type="button">捨棄草稿，回到網站上的版本</button>
+  </div>
+</aside>
 
 <script>
-    let songs = [
-        {"name":"ムーンライト伝説","artist":"DALI","lang":"jp"},
-        {"name":"可愛くてごめん","artist":"HoneyWorks","lang":"jp"},
-        {"name":"小幸運","artist":"田馥甄","lang":"cn"},
-        {"name":"ハッピーラッキーチャッピー","artist":"ano","lang":"jp"},
-        {"name":"オレンジ","artist":"とらドラ! ED","lang":"jp"},
-        {"name":"Snow Halation","artist":"μ`s","lang":"jp"},
-        {"name":"もぎゅっと“love”で接近中!","artist":"μ`s","lang":"jp"},
-        {"name":"START:DASH!!","artist":"μ`s","lang":"jp"},
-        {"name":"僕らのLIVE 君とのLIFE","artist":"μ`s","lang":"jp"},
-        {"name":"愛してるばんざーい!","artist":"μ`s","lang":"jp"},
-        {"name":"まほうつかいはじめました!","artist":"μ`s","lang":"jp"},
-        {"name":"僕たちはひとつの光","artist":"μ`s","lang":"jp"},
-        {"name":"夏色えがおで1,2,Jump","artist":"μ`s","lang":"jp"},
-        {"name":"ヘビーローテーション","artist":"AKB48","lang":"jp"},
-        {"name":"天使にふれたよ！","artist":"K-ON！","lang":"jp"},
-        {"name":"AI AI AI","artist":"絆愛 キズナアイ","lang":"jp"},
-        {"name":"風になる","artist":"辻亞彌乃","lang":"jp"},
-        {"name":"いのちの名前","artist":"木村弓","lang":"jp"},
-        {"name":"Music S.T.A.R.T!!","artist":"μ`s","lang":"jp"},
-        {"name":"春擬き","artist":"やなぎなぎ","lang":"jp"},
-        {"name":"メグメル","artist":"riya","lang":"jp"},
-        {"name":"小さなてのひら","artist":"riya","lang":"jp"},
-        {"name":"だんご大家族","artist":"茶太","lang":"jp"},
-        {"name":"バラライカ","artist":"久住小春","lang":"jp"},
-        {"name":"secret base 君がくれたもの","artist":"未聞花名ED","lang":"jp"},
-        {"name":"熬夜上癮","artist":"劉奕心","lang":"cn"},
-        {"name":"暖暖","artist":"梁靜茹","lang":"cn"},
-        {"name":"小手拉大手","artist":"梁靜茹","lang":"cn"},
-        {"name":"隱形的翅膀","artist":"張韶涵","lang":"cn"},
-        {"name":"暖心","artist":"郁可唯","lang":"cn"},
-        {"name":"愛的魔法","artist":"金莎","lang":"cn"},
-        {"name":"揮著翅膀的女孩","artist":"容祖兒","lang":"cn"},
-        {"name":"好想你","artist":"四葉草","lang":"cn"},
-        {"name":"當你","artist":"王心凌","lang":"cn"},
-        {"name":"愛你","artist":"王心凌","lang":"cn"},
-        {"name":"我多喜歡你 你會知道","artist":"王俊琪","lang":"cn"},
-        {"name":"學貓叫","artist":"小潘潘&小峰峰","lang":"cn"},
-        {"name":"我只在乎你","artist":"鄧麗君","lang":"cn"},
-        {"name":"時の流れに身をまかせ","artist":"テレサ・テン","lang":"jp"},
-        {"name":"つぐない","artist":"テレサ・テン","lang":"jp"},
-        {"name":"愛人","artist":"テレサ・テン","lang":"jp"},
-        {"name":"空港","artist":"テレサ・テン","lang":"jp"},
-        {"name":"何日君再來","artist":"テレサ・テン","lang":"jp"},
-        {"name":"愛♡スクリ～ム！","artist":"AiScReam","lang":"jp"},
-        {"name":"ツインテール魔法少女","artist":"HoneyWorks","lang":"jp"},
-        {"name":"桃色片想い","artist":"松浦亜弥","lang":"jp"},
-        {"name":"Zzz(ズズズ)","artist":"佐咲紗花","lang":"jp"},
-        {"name":"ホントのじぶん","artist":"Buono!","lang":"jp"},
-        {"name":"ハッピー☆彡","artist":"久住小春","lang":"jp"},
-        {"name":"薔薇は美しく散る","artist":"鈴木宏子","lang":"jp"},
-        {"name":"強風オールバック","artist":"ゆこぴ (feat.歌愛ユキ)","lang":"jp"},
-        {"name":"Answer","artist":"no3b(惡魔奶爸ED1)","lang":"jp"},
-        {"name":"Legend of Mermaid / 七彩的微風","artist":"真珠美人魚","lang":"cn"},
-        {"name":"全世界最早的早晨出現的地方","artist":"真珠美人魚","lang":"cn"},
-        {"name":"幸福的女孩","artist":"真珠美人魚","lang":"cn"},
-        {"name":"愛的百寶箱","artist":"真珠美人魚","lang":"cn"},
-        {"name":"相信自己","artist":"真珠美人魚","lang":"cn"},
-        {"name":"鼓動 / KODOU","artist":"真珠美人魚","lang":"cn"},
-        {"name":"天公疼憨人","artist":"曾心梅","lang":"tw"},
-        {"name":"愛情的騙子我問你","artist":"陳小雲","lang":"tw"},
-        {"name":"心花開","artist":"李千娜","lang":"tw"},
-        {"name":"幸福之戀","artist":"龍千玉","lang":"tw"},
-        {"name":"魚夢","artist":"郭忠佑","lang":"tw"},
-        {"name":"棉照被","artist":"許富凱","lang":"tw"},
-        {"name":"kawaii kaiwai","artist":"PiKi","lang":"jp"},
-        {"name":"God knows...","artist":"平野綾","lang":"jp"},
-        {"name":"Myself","artist":"Changin` My Life","lang":"jp"},
-        {"name":"SMILE","artist":"Changin` My Life","lang":"jp"},
-        {"name":"ETERNAL SNOW","artist":"Changin` My Life","lang":"practice"},
-        {"name":"滿天星","artist":"黃思婷","lang":"tw"},
-        {"name":"キミがいれば","artist":"伊織","lang":"jp"},
-        {"name":"なぜ? 謎?! ANSWER","artist":"名偵探光之美少女","lang":"practice"},
-        {"name":"ダイヤモンドの純度","artist":"雪ノ下雪乃(CV.早見沙織)&由比ヶ浜結衣(CV.東山奈央)","lang":"jp"},
-        {"name":"青い珊瑚礁","artist":"松田聖子","lang":"jp"},
-        {"name":"チョコレイト・ディスコ","artist":" Perfume","lang":"jp"},
-        {"name":"なぜ?謎?!ANSWER（TV Size）","artist":"名偵探光之美少女ED1-電視版","lang":"jp"},
-        {"name":"Catch You Catch Me","artist":"グミ","lang":"jp"},
-        {"name":" 輝夜の城で踊りたい","artist":"μ`s","lang":"jp"},
-        {"name":"なんでやねんねんねん","artist":" 浜田ばみゅばみゅ","lang":"jp"},
-        {"name":"エブリデイワールド","artist":"雪ノ下雪乃(CV.早見沙織)&由比ヶ浜結衣(CV.東山奈央)","lang":"jp"},
-        {"name":"この涙を君に捧ぐ","artist":"AKB48","lang":"jp"},
-        {"name":"時を刻む唄","artist":"Lia","lang":"practice"}
-    ];
+/* ============================================================
+   歌單資料：直接改這裡也可以（記得每首都要有 name / artist / lang）
+   lang：jp 日語、cn 華語、tw 台語、practice 練習中
+   stars：熟練度 1～5（沒填會當成 3）
+   source：作品 / 動畫名稱（可不填），例如 {"name":"…","artist":"…","lang":"jp","source":"LoveLive!"}
+   ============================================================ */
+/*SONGS-START*/
+let songs = [
+  {"name":"ムーンライト伝説","artist":"DALI","lang":"jp","source":"美少女戰士","stars":5},
+  {"name":"可愛くてごめん","artist":"早見沙織","lang":"jp","source":"HoneyWorks","stars":5},
+  {"name":"小幸運","artist":"田馥甄","lang":"cn","stars":4},
+  {"name":"ハッピーラッキーチャッピー","artist":"ano","lang":"jp","source":"章魚嗶的原罪","stars":5},
+  {"name":"オレンジ","artist":"釘宮理惠、堀江由衣、喜多村英梨","lang":"jp","source":"TIGER×DRAGON！(虎與龍)","stars":5},
+  {"name":"Snow Halation","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"もぎゅっと“love”で接近中!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"START:DASH!!","artist":"μ's","lang":"jp","source":"Love Live!","stars":5},
+  {"name":"僕らのLIVE 君とのLIFE","artist":"μ's","lang":"jp","source":"Love Live!","stars":3},
+  {"name":"愛してるばんざーい!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"まほうつかいはじめました!","artist":"德井青空","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"僕たちはひとつの光","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"夏色えがおで1,2,Jump","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"ヘビーローテーション","artist":"AKB48","lang":"jp","stars":4},
+  {"name":"天使にふれたよ！","artist":"放課後ティータイム","lang":"jp","source":"K-ON！","stars":4},
+  {"name":"AI AI AI","artist":"絆愛 キズナアイ","lang":"jp","stars":3},
+  {"name":"風になる","artist":"辻亞彌乃","lang":"jp","source":"貓的報恩","stars":5},
+  {"name":"いのちの名前","artist":"木村弓","lang":"jp","source":"神隱少女","stars":4},
+  {"name":"Music S.T.A.R.T!!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"春擬き","artist":"やなぎなぎ","lang":"jp","source":"果然我的青春戀愛喜劇搞錯了。","stars":4},
+  {"name":"メグメル","artist":"riya","lang":"jp","source":"CLANNAD","stars":4},
+  {"name":"小さなてのひら","artist":"riya","lang":"jp","source":"CLANNAD","stars":4},
+  {"name":"だんご大家族","artist":"茶太","lang":"jp","source":"CLANNAD","stars":5},
+  {"name":"バラライカ","artist":"久住小春","lang":"jp","stars":4},
+  {"name":"secret base 君がくれたもの","artist":"茅野愛衣、戶松遙、早見沙織","lang":"jp","source":"未聞花名","stars":4},
+  {"name":"旦那様とのラブラブ・ラブソング","artist":"釘宮理惠","lang":"practice","stars":1},
+  {"name":"熬夜上癮","artist":"劉奕心","lang":"cn","stars":4},
+  {"name":"暖暖","artist":"梁靜茹","lang":"cn","stars":5},
+  {"name":"小手拉大手","artist":"梁靜茹","lang":"cn","stars":5},
+  {"name":"隱形的翅膀","artist":"張韶涵","lang":"cn","stars":5},
+  {"name":"暖心","artist":"郁可唯","lang":"cn","stars":4},
+  {"name":"愛的魔法","artist":"金莎","lang":"cn","stars":5},
+  {"name":"揮著翅膀的女孩","artist":"容祖兒","lang":"cn","stars":5},
+  {"name":"好想你","artist":"四葉草","lang":"cn","stars":4},
+  {"name":"當你","artist":"王心凌","lang":"cn","stars":4},
+  {"name":"我多喜歡你 你會知道","artist":"王俊琪","lang":"cn","stars":5},
+  {"name":"學貓叫","artist":"小潘潘&小峰峰","lang":"cn","stars":4},
+  {"name":"我只在乎你","artist":"鄧麗君","lang":"cn","stars":4},
+  {"name":"時の流れに身をまかせ","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"つぐない","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"愛人","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"空港","artist":"テレサ・テン","lang":"jp","stars":3},
+  {"name":"何日君再來","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"愛♡スクリ～ム！","artist":"AiScReam","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"ツインテール魔法少女","artist":"可不","lang":"jp","source":"HoneyWorks","stars":4},
+  {"name":"桃色片想い","artist":"松浦亜弥","lang":"jp","stars":5},
+  {"name":"Zzz(ズズズ)","artist":"佐咲紗花","lang":"jp","source":"日常","stars":5},
+  {"name":"Catch You Catch Me","artist":"グミ","lang":"jp","source":"庫洛魔法使","stars":5},
+  {"name":"ホントのじぶん","artist":"Buono!","lang":"jp","source":"守護甜心","stars":3},
+  {"name":"ハッピー☆彡","artist":"久住小春","lang":"jp","source":"花漾明星KIRARIN","stars":4},
+  {"name":"薔薇は美しく散る","artist":"鈴木宏子","lang":"jp","source":"凡爾賽玫瑰","stars":5},
+  {"name":"強風オールバック","artist":"ゆこぴ (feat.歌愛ユキ)","lang":"jp","stars":5},
+  {"name":"Answer","artist":"no3b","lang":"jp","source":"惡魔奶爸","stars":3},
+  {"name":"Legend of Mermaid / 七彩的微風","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"全世界最早的早晨出現的地方","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"幸福的女孩","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"愛的百寶箱","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"相信自己","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"鼓動 / KODOU","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":4},
+  {"name":"天公疼憨人","artist":"曾心梅","lang":"tw","stars":4},
+  {"name":"愛情的騙子我問你","artist":"陳小雲","lang":"tw","stars":5},
+  {"name":"心花開","artist":"李千娜","lang":"tw","stars":5},
+  {"name":"幸福之戀","artist":"龍千玉","lang":"tw","stars":5},
+  {"name":"魚夢","artist":"郭忠佑","lang":"tw","stars":4},
+  {"name":"棉照被","artist":"許富凱","lang":"tw","stars":4},
+  {"name":"kawaii kaiwai","artist":"PiKi","lang":"jp","source":"戀上換裝娃娃","stars":3},
+  {"name":"Myself","artist":"Changin' My Life","lang":"jp","source":"尋找滿月","stars":4},
+  {"name":"SMILE","artist":"Changin' My Life","lang":"jp","source":"尋找滿月","stars":3},
+  {"name":"ETERNAL SNOW","artist":"Changin' My Life","lang":"practice","source":"尋找滿月","stars":2},
+  {"name":"愛你","artist":"王心凌","lang":"cn","stars":4},
+  {"name":"時を刻む唄","artist":"Lia","lang":"practice","source":"CLANNAD","stars":1}
+];
+/*SONGS-END*/
 
-    let currentCategory = 'jp';
-    let currentArtist = 'ALL';
-    let currentPage = 1;
-    const songsPerPage = 10;
-    let isEditMode = false;
+const CATEGORIES = [
+  { key: 'all',      label: '全部' },
+  { key: 'jp',       label: '日語', short: '日語' },
+  { key: 'cn',       label: '華語', short: '華語' },
+  { key: 'tw',       label: '台語', short: '台語' },
+  { key: 'practice', label: '練習中', short: '練習中' }
+];
+const DRAFT_KEY = 'ribii_songs';
+const FILE_SONGS = JSON.stringify(songs);            // 網站檔案裡原本的歌單（捨棄草稿時用）
+const PAGE_SNAPSHOT = document.documentElement.outerHTML; // 匯出 HTML 的備用來源
 
-    function init() {
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('edit')) {
-            document.getElementById('edit-panel').style.display = 'block';
-            isEditMode = true; 
-        }
-        const savedData = localStorage.getItem('ribii_songs');
-        if (savedData) { songs = JSON.parse(savedData); }
-        render();
-    }
+const PER_PAGE = 15;   // 一頁顯示幾首歌，想改直接改這個數字
+const state = { cat: 'all', level: null, q: '', sort: 'default', editIdx: null, page: 1 };
+const isEdit = new URLSearchParams(location.search).has('edit');
+const $ = id => document.getElementById(id);
 
-    function toggleSidebar() {
-        const sidebar = document.getElementById('sidebar');
-        sidebar.classList.toggle('open');
-    }
+/* ---------- 小工具 ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// 搜尋用的「標準化」：全形→半形、大小寫一樣、片假名→平假名、忽略空白和符號
+function norm(s) {
+  return String(s || '').normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60))
+    .replace(/[\s\p{P}\p{S}]/gu, '');
+}
+function highlight(text, tokens) {
+  let html = esc(text);
+  const raw = tokens.map(t => t.trim()).filter(Boolean);
+  if (!raw.length) return html;
+  const re = new RegExp('(' + raw.map(t => esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+  return html.replace(re, '<mark>$1</mark>');
+}
+function catShort(key) { return (CATEGORIES.find(c => c.key === key) || {}).short || key; }
 
-    function changeCategory(cat, el) {
-        currentCategory = cat; currentArtist = 'ALL'; currentPage = 1;
-        document.querySelectorAll('#menu li').forEach(li => li.classList.remove('active'));
-        el.classList.add('active');
-        document.getElementById('category-title').innerText = el.innerText;
-        if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('open'); }
-        render();
-    }
+function clampStars(v) { const n = Math.round(Number(v)); return n >= 1 && n <= 5 ? n : 3; }
+function starsHTML(n, i) {
+  if (i !== undefined && isEdit) return `<span class="stars" title="點星星改熟練度">${[1,2,3,4,5].map(k => `<button type="button" class="${k <= n ? 'on' : 'off'}" data-star="${k}" data-star-for="${i}" aria-label="熟練度 ${k}">★</button>`).join('')}</span>`;
+  return `<span class="stars" title="熟練度 ${n} / 5" aria-label="熟練度 ${n} / 5"><span class="on">${'★'.repeat(n)}</span><span class="off">${'★'.repeat(5 - n)}</span></span>`;
+}
+function cleanSongs(list) {
+  const fix = v => String(v || '').trim().replace(/`/g, "'");
+  return list.filter(s => s && s.name).map(s => {
+    const o = { name: fix(s.name), artist: fix(s.artist), lang: s.lang || 'jp' };
+    if (fix(s.source)) o.source = fix(s.source);
+    o.stars = clampStars(s.stars);
+    return o;
+  });
+}
 
-    function setArtist(a) { currentArtist = a; currentPage = 1; render(); }
+/* ---------- 篩選 ---------- */
+function matchesQuery(s, tokens) {
+  if (!tokens.length) return true;
+  const hay = norm(s.name + ' ' + s.artist + ' ' + (s.source || ''));
+  return tokens.every(t => hay.includes(norm(t)));
+}
+function getFiltered() {
+  const tokens = state.q.trim().split(/\s+/).filter(Boolean);
+  let list = songs.map((s, i) => ({ ...s, i }));
+  if (state.cat !== 'all') list = list.filter(s => s.lang === state.cat);
+  if (state.level) list = list.filter(s => s.stars === state.level);
+  list = list.filter(s => matchesQuery(s, tokens));
+  const coll = new Intl.Collator('ja');
+  if (state.sort === 'newest') list.reverse();
+  else if (state.sort === 'name') list.sort((a, b) => coll.compare(a.name, b.name));
+  else if (state.sort === 'source') list.sort((a, b) => (!a.source - !b.source) || coll.compare(a.source || '', b.source || '') || coll.compare(a.name, b.name));
+  else if (state.sort === 'stars') list.sort((a, b) => b.stars - a.stars || a.i - b.i);
+  else if (state.sort === 'artist') list.sort((a, b) => coll.compare(a.artist, b.artist) || coll.compare(a.name, b.name));
+  return { list, tokens };
+}
 
-    function render() {
-        let langSongs = songs.filter(s => s.lang === currentCategory);
-        const artistCounts = {};
-        langSongs.forEach(s => { artistCounts[s.artist] = (artistCounts[s.artist] || 0) + 1; });
-        let sortedArtists = Object.keys(artistCounts).sort((a, b) => artistCounts[b] - artistCounts[a]);
+/* ---------- 畫面 ---------- */
+function renderStats() {
+  const count = k => songs.filter(s => s.lang === k).length;
+  const singable = songs.filter(s => s.lang !== 'practice').length;
+  $('stats').innerHTML = [
+    [singable, '可點歌曲'], [count('jp'), '日語'], [count('cn') + count('tw'), '華語・台語'], [count('practice'), '練習中']
+  ].map(([n, t]) => `<div class="stat"><b>${n}</b><span>${t}</span></div>`).join('');
+}
 
-        const tabContainer = document.getElementById('artist-tabs');
-        let tabsHTML = `<div class="tab ${currentArtist === 'ALL' ? 'active' : ''}" onclick="setArtist('ALL')">全部 <span class="tab-count">(${langSongs.length})</span></div>`;
-        tabsHTML += sortedArtists.map(a => `<div class="tab ${currentArtist === a ? 'active' : ''}" onclick="setArtist('${a}')">${a} <span class="tab-count">(${artistCounts[a]})</span></div>`).join('');
-        tabContainer.innerHTML = tabsHTML;
+function renderCats() {
+  $('cat-row').innerHTML = CATEGORIES.map(c => {
+    const n = c.key === 'all' ? songs.length : songs.filter(s => s.lang === c.key).length;
+    return `<button class="cat ${state.cat === c.key ? 'active' : ''}" data-cat="${c.key}" role="tab" aria-selected="${state.cat === c.key}">${c.label}<small>${n}</small></button>`;
+  }).join('');
+}
 
-        let filteredData = (currentArtist === 'ALL') ? langSongs : langSongs.filter(s => s.artist === currentArtist);
-        const totalSongs = filteredData.length;
-        const totalPages = Math.ceil(totalSongs / songsPerPage);
-        const startIndex = (currentPage - 1) * songsPerPage;
-        const pageData = filteredData.slice(startIndex, startIndex + songsPerPage);
+function renderLevels() {
+  const base = state.cat === 'all' ? songs : songs.filter(s => s.lang === state.cat);
+  const counts = {};
+  base.forEach(s => { counts[s.stars] = (counts[s.stars] || 0) + 1; });
+  $('level-chips').innerHTML =
+    `<button class="chip ${!state.level ? 'active' : ''}" data-level="">全部<small>${base.length}</small></button>` +
+    [5, 4, 3, 2, 1].filter(n => counts[n] || state.level === n).map(n =>
+      `<button class="chip ${state.level === n ? 'active' : ''}" data-level="${n}" aria-label="熟練度 ${n}">${starsHTML(n)}<small>${counts[n] || 0}</small></button>`).join('');
+  $('artist-list').innerHTML = [...new Set(songs.map(s => s.artist))].map(a => `<option value="${esc(a)}">`).join('');
+  $('source-list').innerHTML = [...new Set(songs.map(s => s.source).filter(Boolean))].map(a => `<option value="${esc(a)}">`).join('');
+}
 
-        const body = document.getElementById('song-list-body');
-        body.innerHTML = pageData.map(s => {
-            const globalIndex = songs.findIndex(gs => gs.name === s.name && gs.artist === s.artist && gs.lang === s.lang);
-            return `<tr>
-                <td>${s.name}</td>
-                <td>${s.artist}</td>
-                <td>
-                    <div class="btn-group">
-                        <button class="copy-btn" onclick="copy('${s.name}')">複製</button>
-                        <button class="del-btn" style="display: ${isEditMode ? 'block' : 'none'}" onclick="deleteSong(${globalIndex})">刪除</button>
-                    </div>
-                </td>
-            </tr>`;
-        }).join('');
+function renderList() {
+  const { list, tokens } = getFiltered();
+  const info = [];
+  if (state.q.trim()) info.push(`「${esc(state.q.trim())}」`);
+  if (state.level) info.push(`熟練度 ${state.level}`);
+  $('result-info').innerHTML = `${info.length ? info.join(' ・ ') + ' ・ ' : ''}共 <b>${list.length}</b> 首`;
 
-        document.getElementById('page-info').innerText = totalSongs > 0 ? `第 ${currentPage} / ${totalPages} 頁 (共 ${totalSongs} 首歌)` : "目前沒有歌曲喔！";
+  const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  if (state.page > pages) state.page = pages;
+  const start = (state.page - 1) * PER_PAGE;
+  renderPager(pages, list.length);
+  if (!list.length) {
+    $('song-list').innerHTML = `<li class="empty">      找不到這首歌耶…<br>試試看只打一部分的歌名、換成歌手名字，或是到聊天室許願吧！
+      ${state.q || state.level || state.cat !== 'all' ? '<br><button class="ghost-btn" data-reset="1">清除所有條件</button>' : ''}</li>`;
+    return;
+  }
+  $('song-list').innerHTML = list.slice(start, start + PER_PAGE).map((s, n) => `
+    <li class="song" data-i="${s.i}">
+      <div class="song-no">${start + n + 1}</div>
+      <div class="song-main">
+        <div class="song-name">${highlight(s.name, tokens)}</div>
+        <div class="song-meta">
+          ${starsHTML(s.stars, s.i)}
+          <span class="song-artist">${highlight(s.artist, tokens)}</span>
+          ${s.source ? `<span class="src-tag">${highlight(s.source, tokens)}</span>` : ''}
+          ${state.cat === 'all' || s.lang === 'practice' ? `<span class="cat-tag ${s.lang === 'practice' ? 'practice' : ''}">${catShort(s.lang)}</span>` : ''}
+        </div>
+      </div>
+      <div class="song-btns">
+        <button class="edit-btn" data-edit="${s.i}" title="編輯">編輯</button>
+        <button class="del-btn" data-del="${s.i}" title="刪除">刪除</button>
+        <button class="copy-btn" data-copy="${s.i}">複製</button>
+      </div>
+    </li>`).join('');
+}
 
-        const pagination = document.getElementById('pagination');
-        if (totalPages > 1) {
-            let pagHTML = `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">«</button>`;
-            for (let i = 1; i <= totalPages; i++) pagHTML += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
-            pagHTML += `<button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">»</button>`;
-            pagination.innerHTML = pagHTML;
-        } else { pagination.innerHTML = ''; }
-    }
+function render() { renderStats(); renderCats(); renderLevels(); renderList(); }
 
-    function changePage(p) { currentPage = p; render(); }
+/* ---------- 互動 ---------- */
+function renderPager(pages, total) {
+  if (pages <= 1) { $('pager').innerHTML = ''; return; }
+  const cur = state.page, nums = [];
+  for (let i = 1; i <= pages; i++) {
+    if (i === 1 || i === pages || Math.abs(i - cur) <= 1) nums.push(i);
+    else if (nums[nums.length - 1] !== '…') nums.push('…');
+  }
+  $('pager').innerHTML =
+    `<button class="pg-btn nav" data-page="${cur - 1}" ${cur === 1 ? 'disabled' : ''}>‹ 上一頁</button>` +
+    nums.map(n => n === '…' ? '<span class="pg-dots">…</span>'
+      : `<button class="pg-btn ${n === cur ? 'active' : ''}" data-page="${n}" ${n === cur ? 'aria-current="page"' : ''}>${n}</button>`).join('') +
+    `<button class="pg-btn nav" data-page="${cur + 1}" ${cur === pages ? 'disabled' : ''}>下一頁 ›</button>` +
+    `<div class="pg-info">第 ${cur} / ${pages} 頁 ・ 共 ${total} 首</div>`;
+}
+function goPage(n) {
+  state.page = n; renderList();
+  document.querySelector('.result-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('pager').addEventListener('click', e => { const b = e.target.closest('[data-page]'); if (b && !b.disabled) goPage(+b.dataset.page); });
 
-    function addNewSong() {
-        const name = document.getElementById('new-song-name').value;
-        const artist = document.getElementById('new-song-artist').value;
-        const lang = document.getElementById('new-song-lang').value;
-        if (!name || !artist) return alert("要填寫內容喔！");
-        songs.push({ name, artist, lang });
-        document.getElementById('new-song-name').value = "";
-        document.getElementById('new-song-artist').value = "";
-        saveToBrowser(false);
-        render();
-    }
+function setCat(k) { state.cat = k; state.page = 1; render(); }
+function setLevel(n) {
+  state.level = n || null; state.page = 1;
+  renderLevels(); renderList();
+}
 
-    function deleteSong(index) {
-        if (confirm(`確定要刪除「${songs[index].name}」嗎？`)) {
-            songs.splice(index, 1);
-            saveToBrowser(false);
-            render();
-        }
-    }
+function copyText(text, btn, ev) {
+  const done = () => {
+    showToast('已複製：' + text);
+    if (ev) sparkle(ev.clientX, ev.clientY);
+    if (btn) { const old = btn.textContent; btn.textContent = '已複製'; btn.classList.add('done'); setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1300); }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text) && done());
+  } else if (fallbackCopy(text)) done();
+}
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); return ok;
+}
 
-    function saveToBrowser(show = true) {
-        localStorage.setItem('ribii_songs', JSON.stringify(songs));
-        if (show) showToast('💾 儲存至瀏覽器成功！');
-    }
+function showToast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2000);
+}
 
-    function generateCleanHTML() {
-        const songRegex = /let songs = \[[\s\S]*?\];/;
-        const formattedSongs = songs.map(s => `        ${JSON.stringify(s)}`).join(',\n');
-        const newSongCode = `let songs = [\n${formattedSongs}\n    ];`;
-        const panel = document.getElementById('edit-panel');
-        const originalDisplay = panel.style.display;
-        panel.style.display = 'none';
-        let fullDoc = document.documentElement.outerHTML;
-        panel.style.display = originalDisplay;
-        let cleanHTML = "<!DOCTYPE html>\n" + fullDoc.replace(songRegex, newSongCode);
-        return cleanHTML;
-    }
+function sparkle(x, y) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#FF85A4', '#FFB3C6', '#E85A7F', '#FFD166', '#C9A0FF'];
+  for (let k = 0; k < 9; k++) {
+    const s = document.createElement('span');
+    const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 45;
+    s.className = 'spark';
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist}px;--c:${colors[k % colors.length]};--s:${5 + Math.random() * 5}px`;
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 850);
+  }
+}
 
-    function copyFullHTML() {
-        const cleanCode = generateCleanHTML();
-        const editor = document.getElementById('full-code-editor');
-        editor.value = cleanCode;
-        editor.select();
-        document.execCommand('copy');
-        showToast('✨ 全網頁代碼已複製！');
-    }
+/* 魔法抽歌：從目前畫面上的清單抽（排除練習中，除非正在看練習中） */
+let picked = null;
+function randomPick() {
+  let { list } = getFiltered();
+  if (state.cat !== 'practice') list = list.filter(s => s.lang !== 'practice');
+  if (!list.length) return showToast('目前清單沒有歌可以抽耶');
+  let p; do { p = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && picked && p.i === picked.i);
+  picked = p;
+  $('pick-name').textContent = p.name;
+  $('pick-artist').textContent = '' + p.artist;
+  $('pick-source').textContent = p.source || '';
+  $('pick-stars').innerHTML = starsHTML(p.stars);
+  $('pick-modal').classList.add('open');
+}
+function closePick() {
+  $('pick-modal').classList.remove('open');
+  if (!picked) return;
+  const pos = getFiltered().list.findIndex(s => s.i === picked.i);
+  if (pos > -1 && Math.floor(pos / PER_PAGE) + 1 !== state.page) { state.page = Math.floor(pos / PER_PAGE) + 1; renderList(); }
+  const row = document.querySelector(`.song[data-i="${picked.i}"]`);
+  if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash'); }
+}
 
-    function copy(t) { 
-        navigator.clipboard.writeText(t).then(() => {
-            showToast('已複製：' + t + ' ✨');
-        });
-    }
+/* 搜尋（打字時即時篩選） */
+let qTimer;
+$('search').addEventListener('input', e => {
+  state.q = e.target.value; state.page = 1;
+  $('search-box').classList.toggle('has-text', !!state.q);
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    renderList();
+    const url = new URL(location.href);
+    state.q.trim() ? url.searchParams.set('q', state.q.trim()) : url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  }, 80);
+});
+$('search').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { $('clear-btn').click(); }
+  if (e.key === 'Enter') { e.target.blur(); }
+});
+$('clear-btn').addEventListener('click', e => {
+  e.preventDefault();
+  $('search').value = ''; $('search').dispatchEvent(new Event('input')); $('search').focus();
+});
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement || {}).tagName;
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) { e.preventDefault(); $('search').focus(); }
+  if (e.key === 'Escape' && $('pick-modal').classList.contains('open')) closePick();
+});
 
-    function showToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'toast';
-        toast.innerHTML = `<span>🩷</span> ${message}`;
-        document.body.appendChild(toast);
-        
-        setTimeout(() => {
-            toast.remove();
-        }, 2000);
-    }
+$('cat-row').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) setCat(b.dataset.cat); });
+$('level-chips').addEventListener('click', e => { const b = e.target.closest('[data-level]'); if (b) setLevel(+b.dataset.level); });
+$('sort-select').addEventListener('change', e => { state.sort = e.target.value; state.page = 1; renderList(); });
+$('random-btn').addEventListener('click', randomPick);
+$('pick-again').addEventListener('click', randomPick);
+$('pick-copy').addEventListener('click', e => picked && copyText(picked.name, e.currentTarget, e));
+$('pick-modal').addEventListener('click', e => { if (e.target === e.currentTarget) closePick(); });
 
-    init();
-</script>
+$('song-list').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.reset) { state.q = ''; $('search').value = ''; $('search-box').classList.remove('has-text'); state.level = null; setCat('all'); return; }
+  if (t.dataset.star !== undefined) return setStars(+t.dataset.starFor, +t.dataset.star);
+  if (t.dataset.copy !== undefined) return copyText(songs[+t.dataset.copy].name, t, e);
+  if (t.dataset.del !== undefined) return deleteSong(+t.dataset.del);
+  if (t.dataset.edit !== undefined) return startEdit(+t.dataset.edit);
+});
 
+const btt = $('back-to-top');
+addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 500), { passive: true });
+btt.addEventListener('click', () => scrollTo({ top: 0 }));
 
+/* ============ 編輯後台 ============ */
+function saveDraft() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(songs)); } catch (e) {}
+  $('draft-note').classList.toggle('show', JSON.stringify(songs) !== FILE_SONGS);
+}
+function resetForm() {
+  state.editIdx = null;
+  $('f-name').value = ''; $('f-artist').value = ''; $('f-source').value = ''; $('f-stars').value = '3';
+  $('form-title').textContent = '新增歌曲';
+  $('f-submit').textContent = '加入歌單';
+  $('f-cancel').style.display = 'none';
+}
+function startEdit(i) {
+  const s = songs[i]; state.editIdx = i;
+  $('f-name').value = s.name; $('f-artist').value = s.artist; $('f-source').value = s.source || ''; $('f-lang').value = s.lang; $('f-stars').value = String(s.stars);
+  $('form-title').textContent = '編輯歌曲';
+  $('f-submit').textContent = '儲存修改';
+  $('f-cancel').style.display = 'block';
+  $('edit-panel').classList.add('open');
+  $('f-name').focus();
+}
+function submitForm() {
+  const name = $('f-name').value.trim(), artist = $('f-artist').value.trim(), source = $('f-source').value.trim(), lang = $('f-lang').value;
+  if (!name || !artist) return showToast('歌名跟歌手都要填喔！');
+  const dup = songs.findIndex((s, i) => i !== state.editIdx && norm(s.name) === norm(name) && s.lang === lang);
+  if (dup > -1 && !confirm(`「${songs[dup].name}」已經在這個分類裡囉，還是要加入嗎？`)) return;
+  const item = { name, artist, lang }; if (source) item.source = source; item.stars = clampStars($('f-stars').value);
+  if (state.editIdx !== null) { songs[state.editIdx] = item; showToast('已更新：' + name); }
+  else { songs.push(item); showToast('已加入：' + name); }
+  resetForm(); saveDraft(); render();
+}
+function setStars(i, n) {
+  if (!isEdit || !songs[i]) return;
+  songs[i].stars = n; saveDraft(); renderLevels(); renderList();
+  showToast(`「${songs[i].name}」熟練度改成 ${n}`);
+}
+function deleteSong(i) {
+  if (!confirm(`確定要刪除「${songs[i].name}」嗎？`)) return;
+  songs.splice(i, 1);
+  if (state.editIdx === i) resetForm();
+  saveDraft(); render();
+}
 
+async function buildHTML() {
+  const block = 'let songs = [\n' + songs.map(s => '  ' + JSON.stringify(s)).join(',\n') + '\n];';
+  let src = '';
+  try {
+    const res = await fetch(location.href.split(/[?#]/)[0], { cache: 'no-store' });
+    if (res.ok) src = await res.text();
+  } catch (e) {}
+  if (!src.includes('/*SONGS-START*/')) src = '<!DOCTYPE html>\n' + PAGE_SNAPSHOT;
+  return src.replace(/\/\*SONGS-START\*\/[\s\S]*?\/\*SONGS-END\*\//, () => '/*SONGS-START*/\n' + block + '\n/*SONGS-END*/');
+}
 
+if (isEdit) {
+  document.body.classList.add('edit-mode');
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (Array.isArray(draft) && draft.length) songs = cleanSongs(draft);
+  } catch (e) {}
+  $('f-lang').innerHTML = CATEGORIES.filter(c => c.key !== 'all').map(c => `<option value="${c.key}">${c.label}</option>`).join('');
+  $('draft-note').classList.toggle('show', JSON.stringify(songs) !== FILE_SONGS);
+  $('open-panel').addEventListener('click', () => $('edit-panel').classList.add('open'));
+  $('close-panel').addEventListener('click', () => $('edit-panel').classList.remove('open'));
+  $('f-submit').addEventListener('click', submitForm);
+  $('f-cancel').addEventListener('click', resetForm);
+  [$('f-name'), $('f-artist'), $('f-source')].forEach(el => el.addEventListener('keydown', e => { if (e.key === 'Enter') submitForm(); }));
+  $('download-html').addEventListener('click', async () => {
+    const html = await buildHTML();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'index.html'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    showToast('index.html 下載好囉！');
+  });
+  $('copy-html').addEventListener('click', async e => {
+    const html = await buildHTML();
+    $('code-out').value = html;
+    copyText(html, null, e);
+    showToast('全網頁代碼已複製！');
+  });
+  $('discard-draft').addEventListener('click', () => {
+    if (!confirm('確定要捨棄瀏覽器裡的草稿，回到網站上的歌單嗎？')) return;
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    songs = JSON.parse(FILE_SONGS); resetForm(); saveDraft(); render();
+    showToast('已回到網站上的版本');
+  });
+}
 
-
-
-
-
-
-
-
-<div class="toast"><span>🩷</span> 💾 儲存至瀏覽器成功！</div></body></html>
+/* ---------- 開始 ---------- */
+songs = cleanSongs(songs);
+const q0 = new URLSearchParams(location.search).get('q');
+if (q0) { state.q = q0; $('search').value = q0; $('search-box').classList.add('has-text'); }
+render();
+</script></body></html>
