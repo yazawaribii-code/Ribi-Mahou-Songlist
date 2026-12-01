@@ -330,7 +330,7 @@
       <polygon points="100,185 173,58 27,58" stroke="currentColor" stroke-width="1.5"></polygon>
     </svg>
     <span class="badge">糰子點歌屋 • Ribi Music</span>
-    <p class="sub">找到想聽的歌名，按「複製」貼到聊天室點歌 <span class="kao">٩(*' ' *)✨</span></p>
+    <p class="sub">找到想聽的歌，按「複製」貼到聊天室點歌囉 <span class="kao">٩(*' ' *)✨</span></p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -445,88 +445,78 @@
    ============================================================ */
 /*SONGS-START*/
 let songs = [
-  {"name":"ムーンライト伝説","artist":"DALI","lang":"jp","stars":3},
-  {"name":"可愛くてごめん","artist":"HoneyWorks","lang":"jp","stars":3},
-  {"name":"小幸運","artist":"田馥甄","lang":"cn","stars":3},
-  {"name":"ハッピーラッキーチャッピー","artist":"ano","lang":"jp","stars":3},
-  {"name":"オレンジ","artist":"とらドラ! ED","lang":"jp","stars":3},
-  {"name":"Snow Halation","artist":"μ's","lang":"jp","stars":3},
-  {"name":"もぎゅっと“love”で接近中!","artist":"μ's","lang":"jp","stars":3},
-  {"name":"START:DASH!!","artist":"μ's","lang":"jp","stars":3},
-  {"name":"僕らのLIVE 君とのLIFE","artist":"μ's","lang":"jp","stars":3},
-  {"name":"愛してるばんざーい!","artist":"μ's","lang":"jp","stars":3},
-  {"name":"まほうつかいはじめました!","artist":"μ's","lang":"jp","stars":3},
-  {"name":"僕たちはひとつの光","artist":"μ's","lang":"jp","stars":3},
-  {"name":"夏色えがおで1,2,Jump","artist":"μ's","lang":"jp","stars":3},
-  {"name":"ヘビーローテーション","artist":"AKB48","lang":"jp","stars":3},
-  {"name":"天使にふれたよ！","artist":"K-ON！","lang":"jp","stars":3},
+  {"name":"ムーンライト伝説","artist":"DALI","lang":"jp","source":"美少女戰士","stars":5},
+  {"name":"可愛くてごめん","artist":"早見沙織","lang":"jp","source":"HoneyWorks","stars":5},
+  {"name":"小幸運","artist":"田馥甄","lang":"cn","stars":4},
+  {"name":"ハッピーラッキーチャッピー","artist":"ano","lang":"jp","source":"章魚嗶的原罪","stars":5},
+  {"name":"オレンジ","artist":"釘宮理惠、堀江由衣、喜多村英梨","lang":"jp","source":"TIGER×DRAGON！(虎與龍)","stars":5},
+  {"name":"Snow Halation","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"もぎゅっと“love”で接近中!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"START:DASH!!","artist":"μ's","lang":"jp","source":"Love Live!","stars":5},
+  {"name":"僕らのLIVE 君とのLIFE","artist":"μ's","lang":"jp","source":"Love Live!","stars":3},
+  {"name":"愛してるばんざーい!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"まほうつかいはじめました!","artist":"德井青空","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"僕たちはひとつの光","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"夏色えがおで1,2,Jump","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"ヘビーローテーション","artist":"AKB48","lang":"jp","stars":4},
+  {"name":"天使にふれたよ！","artist":"放課後ティータイム","lang":"jp","source":"K-ON！","stars":4},
   {"name":"AI AI AI","artist":"絆愛 キズナアイ","lang":"jp","stars":3},
-  {"name":"風になる","artist":"辻亞彌乃","lang":"jp","stars":3},
-  {"name":"いのちの名前","artist":"木村弓","lang":"jp","stars":3},
-  {"name":"Music S.T.A.R.T!!","artist":"μ's","lang":"jp","stars":3},
-  {"name":"春擬き","artist":"やなぎなぎ","lang":"jp","stars":3},
-  {"name":"メグメル","artist":"riya","lang":"jp","stars":3},
-  {"name":"小さなてのひら","artist":"riya","lang":"jp","stars":3},
-  {"name":"だんご大家族","artist":"茶太","lang":"jp","stars":3},
-  {"name":"バラライカ","artist":"久住小春","lang":"jp","stars":3},
-  {"name":"secret base 君がくれたもの","artist":"未聞花名ED","lang":"jp","stars":3},
-  {"name":"熬夜上癮","artist":"劉奕心","lang":"cn","stars":3},
-  {"name":"暖暖","artist":"梁靜茹","lang":"cn","stars":3},
-  {"name":"小手拉大手","artist":"梁靜茹","lang":"cn","stars":3},
-  {"name":"隱形的翅膀","artist":"張韶涵","lang":"cn","stars":3},
-  {"name":"暖心","artist":"郁可唯","lang":"cn","stars":3},
-  {"name":"愛的魔法","artist":"金莎","lang":"cn","stars":3},
-  {"name":"揮著翅膀的女孩","artist":"容祖兒","lang":"cn","stars":3},
-  {"name":"好想你","artist":"四葉草","lang":"cn","stars":3},
-  {"name":"當你","artist":"王心凌","lang":"cn","stars":3},
-  {"name":"愛你","artist":"王心凌","lang":"cn","stars":3},
-  {"name":"我多喜歡你 你會知道","artist":"王俊琪","lang":"cn","stars":3},
-  {"name":"學貓叫","artist":"小潘潘&小峰峰","lang":"cn","stars":3},
-  {"name":"我只在乎你","artist":"鄧麗君","lang":"cn","stars":3},
-  {"name":"時の流れに身をまかせ","artist":"テレサ・テン","lang":"jp","stars":3},
-  {"name":"つぐない","artist":"テレサ・テン","lang":"jp","stars":3},
-  {"name":"愛人","artist":"テレサ・テン","lang":"jp","stars":3},
+  {"name":"風になる","artist":"辻亞彌乃","lang":"jp","source":"貓的報恩","stars":5},
+  {"name":"いのちの名前","artist":"木村弓","lang":"jp","source":"神隱少女","stars":4},
+  {"name":"Music S.T.A.R.T!!","artist":"μ's","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"春擬き","artist":"やなぎなぎ","lang":"jp","source":"果然我的青春戀愛喜劇搞錯了。","stars":4},
+  {"name":"メグメル","artist":"riya","lang":"jp","source":"CLANNAD","stars":4},
+  {"name":"小さなてのひら","artist":"riya","lang":"jp","source":"CLANNAD","stars":4},
+  {"name":"だんご大家族","artist":"茶太","lang":"jp","source":"CLANNAD","stars":5},
+  {"name":"バラライカ","artist":"久住小春","lang":"jp","stars":4},
+  {"name":"secret base 君がくれたもの","artist":"茅野愛衣、戶松遙、早見沙織","lang":"jp","source":"未聞花名","stars":4},
+  {"name":"旦那様とのラブラブ・ラブソング","artist":"釘宮理惠","lang":"practice","stars":1},
+  {"name":"熬夜上癮","artist":"劉奕心","lang":"cn","stars":4},
+  {"name":"暖暖","artist":"梁靜茹","lang":"cn","stars":5},
+  {"name":"小手拉大手","artist":"梁靜茹","lang":"cn","stars":5},
+  {"name":"隱形的翅膀","artist":"張韶涵","lang":"cn","stars":5},
+  {"name":"暖心","artist":"郁可唯","lang":"cn","stars":4},
+  {"name":"愛的魔法","artist":"金莎","lang":"cn","stars":5},
+  {"name":"揮著翅膀的女孩","artist":"容祖兒","lang":"cn","stars":5},
+  {"name":"好想你","artist":"四葉草","lang":"cn","stars":4},
+  {"name":"當你","artist":"王心凌","lang":"cn","stars":4},
+  {"name":"我多喜歡你 你會知道","artist":"王俊琪","lang":"cn","stars":5},
+  {"name":"學貓叫","artist":"小潘潘&小峰峰","lang":"cn","stars":4},
+  {"name":"我只在乎你","artist":"鄧麗君","lang":"cn","stars":4},
+  {"name":"時の流れに身をまかせ","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"つぐない","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"愛人","artist":"テレサ・テン","lang":"jp","stars":4},
   {"name":"空港","artist":"テレサ・テン","lang":"jp","stars":3},
-  {"name":"何日君再來","artist":"テレサ・テン","lang":"jp","stars":3},
-  {"name":"愛♡スクリ～ム！","artist":"AiScReam","lang":"jp","stars":3},
-  {"name":"ツインテール魔法少女","artist":"HoneyWorks","lang":"jp","stars":3},
-  {"name":"桃色片想い","artist":"松浦亜弥","lang":"jp","stars":3},
-  {"name":"Zzz(ズズズ)","artist":"佐咲紗花","lang":"jp","stars":3},
-  {"name":"ホントのじぶん","artist":"Buono!","lang":"jp","stars":3},
-  {"name":"ハッピー☆彡","artist":"久住小春","lang":"jp","stars":3},
-  {"name":"薔薇は美しく散る","artist":"鈴木宏子","lang":"jp","stars":3},
-  {"name":"強風オールバック","artist":"ゆこぴ (feat.歌愛ユキ)","lang":"jp","stars":3},
-  {"name":"Answer","artist":"no3b(惡魔奶爸ED1)","lang":"jp","stars":3},
-  {"name":"Legend of Mermaid / 七彩的微風","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"全世界最早的早晨出現的地方","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"幸福的女孩","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"愛的百寶箱","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"相信自己","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"鼓動 / KODOU","artist":"真珠美人魚","lang":"cn","stars":3},
-  {"name":"天公疼憨人","artist":"曾心梅","lang":"tw","stars":3},
-  {"name":"愛情的騙子我問你","artist":"陳小雲","lang":"tw","stars":3},
-  {"name":"心花開","artist":"李千娜","lang":"tw","stars":3},
-  {"name":"幸福之戀","artist":"龍千玉","lang":"tw","stars":3},
-  {"name":"魚夢","artist":"郭忠佑","lang":"tw","stars":3},
-  {"name":"棉照被","artist":"許富凱","lang":"tw","stars":3},
-  {"name":"kawaii kaiwai","artist":"PiKi","lang":"jp","stars":3},
-  {"name":"God knows...","artist":"平野綾","lang":"jp","stars":3},
-  {"name":"Myself","artist":"Changin' My Life","lang":"jp","stars":3},
-  {"name":"SMILE","artist":"Changin' My Life","lang":"jp","stars":3},
-  {"name":"ETERNAL SNOW","artist":"Changin' My Life","lang":"practice","stars":3},
-  {"name":"滿天星","artist":"黃思婷","lang":"tw","stars":3},
-  {"name":"キミがいれば","artist":"伊織","lang":"jp","stars":3},
-  {"name":"なぜ? 謎?! ANSWER","artist":"名偵探光之美少女","lang":"practice","stars":3},
-  {"name":"ダイヤモンドの純度","artist":"雪ノ下雪乃(CV.早見沙織)&由比ヶ浜結衣(CV.東山奈央)","lang":"jp","stars":3},
-  {"name":"青い珊瑚礁","artist":"松田聖子","lang":"jp","stars":3},
-  {"name":"チョコレイト・ディスコ","artist":"Perfume","lang":"jp","stars":3},
-  {"name":"なぜ?謎?!ANSWER（TV Size）","artist":"熊田茜音、 増井優花","lang":"jp","source":"名偵探光之美少女","stars":4},
-  {"name":"Catch You Catch Me","artist":"グミ","lang":"jp","stars":3},
-  {"name":"輝夜の城で踊りたい","artist":"μ's","lang":"jp","stars":3},
-  {"name":"なんでやねんねんねん","artist":"浜田ばみゅばみゅ","lang":"jp","stars":3},
-  {"name":"エブリデイワールド","artist":"雪ノ下雪乃(CV.早見沙織)&由比ヶ浜結衣(CV.東山奈央)","lang":"jp","stars":3},
-  {"name":"この涙を君に捧ぐ","artist":"AKB48","lang":"jp","stars":3},
-  {"name":"時を刻む唄","artist":"Lia","lang":"practice","stars":3}
+  {"name":"何日君再來","artist":"テレサ・テン","lang":"jp","stars":4},
+  {"name":"愛♡スクリ～ム！","artist":"AiScReam","lang":"jp","source":"Love Live!","stars":4},
+  {"name":"ツインテール魔法少女","artist":"可不","lang":"jp","source":"HoneyWorks","stars":4},
+  {"name":"桃色片想い","artist":"松浦亜弥","lang":"jp","stars":5},
+  {"name":"Zzz(ズズズ)","artist":"佐咲紗花","lang":"jp","source":"日常","stars":5},
+  {"name":"Catch You Catch Me","artist":"グミ","lang":"jp","source":"庫洛魔法使","stars":5},
+  {"name":"ホントのじぶん","artist":"Buono!","lang":"jp","source":"守護甜心","stars":3},
+  {"name":"ハッピー☆彡","artist":"久住小春","lang":"jp","source":"花漾明星KIRARIN","stars":4},
+  {"name":"薔薇は美しく散る","artist":"鈴木宏子","lang":"jp","source":"凡爾賽玫瑰","stars":5},
+  {"name":"強風オールバック","artist":"ゆこぴ (feat.歌愛ユキ)","lang":"jp","stars":5},
+  {"name":"Answer","artist":"no3b","lang":"jp","source":"惡魔奶爸","stars":3},
+  {"name":"Legend of Mermaid / 七彩的微風","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"全世界最早的早晨出現的地方","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"幸福的女孩","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"愛的百寶箱","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"相信自己","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":5},
+  {"name":"鼓動 / KODOU","artist":"梁世韻","lang":"cn","source":"真珠美人魚","stars":4},
+  {"name":"天公疼憨人","artist":"曾心梅","lang":"tw","stars":4},
+  {"name":"愛情的騙子我問你","artist":"陳小雲","lang":"tw","stars":5},
+  {"name":"心花開","artist":"李千娜","lang":"tw","stars":5},
+  {"name":"幸福之戀","artist":"龍千玉","lang":"tw","stars":5},
+  {"name":"魚夢","artist":"郭忠佑","lang":"tw","stars":4},
+  {"name":"棉照被","artist":"許富凱","lang":"tw","stars":4},
+  {"name":"kawaii kaiwai","artist":"PiKi","lang":"jp","source":"戀上換裝娃娃","stars":3},
+  {"name":"Myself","artist":"Changin' My Life","lang":"jp","source":"尋找滿月","stars":4},
+  {"name":"SMILE","artist":"Changin' My Life","lang":"jp","source":"尋找滿月","stars":3},
+  {"name":"ETERNAL SNOW","artist":"Changin' My Life","lang":"practice","source":"尋找滿月","stars":2},
+  {"name":"愛你","artist":"王心凌","lang":"cn","stars":4},
+  {"name":"なぜ？謎？！ANSWER (TV Size)","artist":"熊田茜音、 増井優花","lang":"jp","source":"名偵探光之美少女","stars":4},
+  {"name":"なぜ？謎？！ANSWER","artist":"熊田茜音、 増井優花","lang":"practice","source":"名偵探光之美少女","stars":3}
 ];
 /*SONGS-END*/
 
@@ -804,7 +794,7 @@ btt.addEventListener('click', () => scrollTo({ top: 0 }));
 
 /* ============ 編輯後台 ============ */
 function saveDraft() {
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(songs)); } catch (e) {}
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ base: FILE_SONGS, songs })); } catch (e) {}
   $('draft-note').classList.toggle('show', JSON.stringify(songs) !== FILE_SONGS);
 }
 function resetForm() {
@@ -859,8 +849,21 @@ async function buildHTML() {
 if (isEdit) {
   document.body.classList.add('edit-mode');
   try {
-    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
-    if (Array.isArray(draft) && draft.length) songs = cleanSongs(draft);
+    const raw = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    const draftSongs = raw && (Array.isArray(raw) ? raw : raw.songs);
+    const sameBase = raw && !Array.isArray(raw) && raw.base === FILE_SONGS;
+    if (Array.isArray(draftSongs) && draftSongs.length) {
+      const cleaned = cleanSongs(draftSongs);
+      if (JSON.stringify(cleaned) === FILE_SONGS) {
+        // 草稿跟網站一樣，不用處理
+      } else if (sameBase) {
+        songs = cleaned;   // 草稿是根據目前這份網站版本改的 → 直接接著用
+      } else if (confirm('瀏覽器裡有一份「比較舊的草稿」，跟網站上目前的歌單不一樣。\n\n要載入舊草稿嗎？\n（按「取消」會使用網站上最新的歌單，比較安全）')) {
+        songs = cleaned;
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    }
   } catch (e) {}
   $('f-lang').innerHTML = CATEGORIES.filter(c => c.key !== 'all').map(c => `<option value="${c.key}">${c.label}</option>`).join('');
   $('draft-note').classList.toggle('show', JSON.stringify(songs) !== FILE_SONGS);
