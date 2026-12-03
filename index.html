@@ -42,15 +42,15 @@
       --line: #FFD6E0;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: #FFEFF5; }
     body {
       margin: 0; min-height: 100vh;
-      background: #FFF4F7; color: var(--cocoa);
+      background: #FFEFF5; color: var(--cocoa);
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       overflow-x: hidden; -webkit-tap-highlight-color: transparent;
     }
     /* 夢幻背景（跟官網同款） */
-    body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    body::before, body::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: calc(100vh + 160px); height: calc(100lvh + 160px); z-index: -1; pointer-events: none; }
     body::before {
       background:
         radial-gradient(60vmax 45vmax at 8% 6%, rgba(255,196,221,.85), transparent 62%),
@@ -136,20 +136,14 @@
     @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } }
     .support-btn:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 10px 20px -6px rgba(232,90,127,.7); }
 
-    .support-card {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 44px auto 0; padding: 0 16px;
-      text-decoration: none; color: inherit; max-width: 520px;
-    }
-    .support-card:hover .support-go { transform: translateY(-2px); box-shadow: 0 10px 20px -6px rgba(232,90,127,.6); }
-    .support-heart { width: 44px; height: 44px; flex-shrink: 0; color: #FF8FB1; filter: drop-shadow(0 4px 8px rgba(255,143,177,.45)); animation: beat 1.4s ease-in-out infinite; }
-    .support-text { flex: 1; min-width: 0; }
-    .support-title { font-weight: 900; font-size: 17px; color: var(--sakura-deep); }
-    .support-sub { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--cocoa-light); line-height: 1.6; }
-    .support-sub .kao { font-size: 13px; }
-    .support-go {
-      flex-shrink: 0; margin-top: 6px; transition: transform .2s, box-shadow .2s; font-weight: 900; font-size: 14px; color: #fff; padding: 10px 18px; border-radius: 999px;
-      background: linear-gradient(135deg, #FF7FA6 0%, #FFA8C2 100%); box-shadow: 0 6px 14px -6px rgba(232,90,127,.7);
-    }
+    .site-footer { margin-top: 56px; text-align: center; }
+    .footer-support { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .support-line { margin: 0; font-size: 15px; font-weight: 700; color: var(--cocoa-light); line-height: 1.6; }
+    .support-line .kao { font-size: 14px; margin-left: 4px; }
+    .nowrap { white-space: nowrap; }
+    .footer-support .support-btn { padding: 12px 30px; font-size: 15px; }
+    .footer-meta { margin: 36px auto 0; padding-top: 18px; border-top: 1px dashed #FFC9D8; max-width: 420px; font-size: 12px; line-height: 1.9; color: #AF8A96; font-family: 'Noto Sans TC', sans-serif; }
+    .footer-meta a { color: #FF5F96; text-decoration: none; }
     .home-btn:hover { background: #FF8FB1; color: #fff; border-color: #FF8FB1; transform: translateY(-2px); }
 
     .kawaii-card {
@@ -320,8 +314,6 @@
     .empty .big { font-size: 42px; margin-bottom: 8px; }
     .empty button { margin-top: 12px; }
 
-    footer { text-align: center; margin-top: 28px; font-size: 12px; color: #AF8A96; font-family: 'Noto Sans TC', sans-serif; line-height: 1.8; }
-    footer a { color: #FF5F96; text-decoration: none; }
 
     /* 回到最上方 */
     #back-to-top {
@@ -396,7 +388,8 @@
       .brand { gap: 10px; }
       .brand-name { font-size: 16px; padding-left: 10px; letter-spacing: .06em; }
       .home-btn, .support-btn { font-size: 12px; padding: 8px 12px; }
-      .support-heart { width: 36px; height: 36px; }
+      .support-line { font-size: 13px; }
+      .footer-support .support-btn { padding: 12px 34px; }
       .hero { padding: 20px 18px 18px; }
       .magic-circle { width: 220px; height: 220px; right: -70px; top: -70px; }
       .site-title { font-size: 21px; }
@@ -418,7 +411,7 @@
       .top-links a { flex: 1; justify-content: center; padding: 9px 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .magic-circle, .spark, .support-heart, .support-btn::before, .loader-circle, .loader-text span, .loader-glow, .loader-core, .ld-spark, .ld-float { animation: none !important; }
+      .magic-circle, .spark, .support-btn::before, .loader-circle, .loader-text span, .loader-glow, .loader-core, .ld-spark, .ld-float { animation: none !important; }
       .loader-bar i { width: 100%; }
       html { scroll-behavior: auto; }
     }
@@ -540,18 +533,12 @@
   </div>
   <nav class="pager" id="pager" aria-label="換頁"></nav>
 
-  <a class="support-card" href="https://nekolive.net/RibiMahou" target="_blank" rel="noopener">
-    <svg class="support-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.9 5 6.4 5c2.1 0 3.4 1.1 4.1 2.3h3c.7-1.2 2-2.3 4.1-2.3 3.5 0 5.5 3.7 4 6.9C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
-    <div class="support-text">
-      <div class="support-title">喜歡莉比的歌聲嗎？</div>
-      <div class="support-sub">贊助一下給莉比加油打氣，莉比會更努力練新歌喔 <span class="kao">٩(*' ' *)✨</span></div>
+  <footer class="site-footer">
+    <div class="footer-support">
+      <p class="support-line">喜歡莉比的歌聲嗎？贊助一下給莉比加油<span class="nowrap">打氣<span class="kao">٩(*' ' *)✨</span></span></p>
+      <a class="support-btn" href="https://nekolive.net/RibiMahou" target="_blank" rel="noopener">贊助莉比</a>
     </div>
-    <span class="support-go">前往贊助</span>
-  </a>
-
-  <footer>
-    <div>點歌前記得看一下規則喔～歌單會持續更新 </div>
-    <div>© 魔法少女莉比醬 ・ <a href="https://vtuber.ribimahou.com/" target="_blank" rel="noopener">vtuber.ribimahou.com</a></div>
+    <div class="footer-meta">點歌前記得看一下規則喔～歌單會持續更新<br>© 魔法少女莉比醬 ・ <a href="https://vtuber.ribimahou.com/" target="_blank" rel="noopener">vtuber.ribimahou.com</a></div>
   </footer>
 </div>
 
