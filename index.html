@@ -7,6 +7,10 @@
   <meta name="theme-color" content="#FFB6C1">
   <link rel="icon" href="Favicon.png" type="image/png">
 
+  <!-- Logo 最優先下載 -->
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+  <link rel="preload" as="image" href="Ribi-logo.webp" fetchpriority="high">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
@@ -51,9 +55,48 @@
 
     .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 60px; position: relative; z-index: 1; }
 
+    /* ===== 加載畫面 ===== */
+    #loader {
+      position: fixed; inset: 0; z-index: 10000; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background:
+        radial-gradient(60vmax 45vmax at 20% 10%, rgba(255,196,221,.9), transparent 62%),
+        radial-gradient(55vmax 45vmax at 85% 90%, rgba(255,210,226,.85), transparent 60%),
+        #FFF2F6;
+      transition: opacity .6s ease .15s, visibility .6s ease .15s;
+    }
+    #loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-stage { position: relative; width: 150px; height: 150px; display: grid; place-items: center; transition: transform .6s cubic-bezier(.5,-0.3,.6,1.4), filter .6s; }
+    #loader.hide .loader-stage { transform: scale(1.6); filter: blur(6px); }
+    .loader-glow { position: absolute; inset: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(255,143,177,.45), rgba(255,143,177,0) 70%); animation: glow 1.8s ease-in-out infinite; }
+    @keyframes glow { 0%, 100% { transform: scale(.85); opacity: .6; } 50% { transform: scale(1.15); opacity: 1; } }
+    .loader-circle { position: absolute; width: 112px; height: 112px; color: #FF8FB1; filter: drop-shadow(0 0 8px rgba(255,143,177,.5)); animation: spin 3s linear infinite; }
+    .loader-circle.inner { width: 70px; height: 70px; color: #FFB8CF; animation: spin 2.2s linear infinite reverse; }
+    .loader-core { position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; box-shadow: 0 0 12px 4px rgba(255,255,255,.9), 0 0 24px 8px rgba(255,143,177,.6); animation: glow 1.2s ease-in-out infinite; }
+    .ld-spark { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); opacity: 0; animation: ldTwinkle var(--d) ease-in-out var(--dl) infinite; }
+    .ld-spark::before { content: ''; position: absolute; inset: 0; background: var(--c); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); filter: drop-shadow(0 0 4px var(--c)); }
+    @keyframes ldTwinkle { 0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); } 40%, 60% { opacity: 1; transform: scale(1) rotate(90deg); } }
+    .ld-float { position: absolute; bottom: -20px; width: var(--s); height: var(--s); background: var(--c); opacity: 0; animation: rise var(--d) linear var(--dl) infinite; }
+    .ld-float.heart { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.9 5 6.4 5c2.1 0 3.4 1.1 4.1 2.3h3c.7-1.2 2-2.3 4.1-2.3 3.5 0 5.5 3.7 4 6.9C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.9 5 6.4 5c2.1 0 3.4 1.1 4.1 2.3h3c.7-1.2 2-2.3 4.1-2.3 3.5 0 5.5 3.7 4 6.9C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .ld-float.star5 { clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 69% 57%, 79% 91%, 50% 70%, 21% 91%, 31% 57%, 2% 35%, 38% 35%); }
+    .ld-float.star { clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); }
+    @keyframes rise { 0% { opacity: 0; transform: translate(0, 0) rotate(0deg); } 15% { opacity: .6; } 85% { opacity: .45; } 100% { opacity: 0; transform: translate(var(--dx), -105vh) rotate(200deg); } }
+    .loader-text { font-size: 14px; font-weight: 700; color: var(--sakura-deep); letter-spacing: .22em; position: relative; }
+    .loader-text span { display: inline-block; animation: hop 1.2s ease-in-out infinite; }
+    .loader-text span:nth-child(2) { animation-delay: .1s; } .loader-text span:nth-child(3) { animation-delay: .2s; }
+    .loader-text span:nth-child(4) { animation-delay: .3s; } .loader-text span:nth-child(5) { animation-delay: .4s; }
+    @keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+    .loader-bar { width: 140px; height: 6px; border-radius: 99px; background: rgba(255,143,177,.2); overflow: hidden; position: relative; }
+    .loader-bar i { position: absolute; inset: 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, #FF8FB1, #FFC9D8, #FF8FB1); background-size: 200% 100%; animation: fill 1.8s cubic-bezier(.4,.1,.3,1) forwards, shimmer 1s linear infinite; }
+    #loader.hide .loader-bar i { width: 100%; animation: none; }
+    @keyframes fill { to { width: 100%; } }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
     /* ===== 頂部 ===== */
     .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .logo-link { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .logo-link { display: flex; align-items: center; min-height: 96px; text-decoration: none; }
+    .brand-name { margin: 0; padding-left: 16px; border-left: 1.5px solid #FFC9D8; font-size: 20px; font-weight: 700; color: var(--sakura-deep); letter-spacing: .12em; white-space: nowrap; }
     .logo-link img { height: 96px; width: auto; max-width: 60vw; -webkit-user-drag: none; }
     .logo-fallback { font-weight: 900; font-size: 30px; color: var(--sakura-deep); letter-spacing: .05em; }
     .home-btn {
@@ -66,9 +109,9 @@
     .support-btn {
       display: inline-flex; align-items: center; gap: 6px; text-decoration: none; white-space: nowrap;
       font-weight: 900; font-size: 13px; color: #fff; padding: 9px 16px; border-radius: 999px;
-      background: linear-gradient(135deg, #FF8FB1 0%, #C9A0FF 100%);
+      background: linear-gradient(135deg, #FF7FA6 0%, #FFA8C2 100%);
       border: 2px solid rgba(255,255,255,.9);
-      box-shadow: 0 6px 16px -6px rgba(201,120,220,.6); transition: .2s;
+      box-shadow: 0 6px 16px -6px rgba(232,90,127,.6); transition: .2s;
     }
     .support-btn::before {
       content: ''; width: 12px; height: 12px; background: currentColor;
@@ -77,23 +120,21 @@
       animation: beat 1.4s ease-in-out infinite;
     }
     @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.25); } }
-    .support-btn:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 10px 20px -6px rgba(201,120,220,.7); }
+    .support-btn:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: 0 10px 20px -6px rgba(232,90,127,.7); }
 
     .support-card {
-      display: flex; align-items: center; gap: 16px; margin-top: 28px; padding: 18px 20px;
-      text-decoration: none; color: inherit; position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(255,240,246,.97) 0%, rgba(246,236,255,.97) 100%);
-      border-color: #F3D0F0; transition: transform .25s, box-shadow .25s;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 44px auto 0; padding: 0 16px;
+      text-decoration: none; color: inherit; max-width: 520px;
     }
-    .support-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -8px rgba(201,120,220,.4); }
+    .support-card:hover .support-go { transform: translateY(-2px); box-shadow: 0 10px 20px -6px rgba(232,90,127,.6); }
     .support-heart { width: 44px; height: 44px; flex-shrink: 0; color: #FF8FB1; filter: drop-shadow(0 4px 8px rgba(255,143,177,.45)); animation: beat 1.4s ease-in-out infinite; }
     .support-text { flex: 1; min-width: 0; }
     .support-title { font-weight: 900; font-size: 17px; color: var(--sakura-deep); }
     .support-sub { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--cocoa-light); line-height: 1.6; }
     .support-sub .kao { font-size: 13px; }
     .support-go {
-      flex-shrink: 0; font-weight: 900; font-size: 14px; color: #fff; padding: 10px 18px; border-radius: 999px;
-      background: linear-gradient(135deg, #FF8FB1 0%, #C9A0FF 100%); box-shadow: 0 6px 14px -6px rgba(201,120,220,.7);
+      flex-shrink: 0; margin-top: 6px; transition: transform .2s, box-shadow .2s; font-weight: 900; font-size: 14px; color: #fff; padding: 10px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, #FF7FA6 0%, #FFA8C2 100%); box-shadow: 0 6px 14px -6px rgba(232,90,127,.7);
     }
     .home-btn:hover { background: #FF8FB1; color: #fff; border-color: #FF8FB1; transform: translateY(-2px); }
 
@@ -103,27 +144,39 @@
       box-shadow: 0 10px 28px -6px rgba(255,168,190,.35), 0 4px 10px -2px rgba(232,90,127,.12);
     }
 
-    .hero { position: relative; overflow: hidden; padding: 26px 26px 22px; }
-    .magic-circle { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; color: rgba(255,168,190,.28); pointer-events: none; animation: spin 28s linear infinite; }
+    .hero { position: relative; overflow: hidden; padding: 22px 28px; }
+    .hero-main { position: relative; min-width: 0; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; position: relative; }
+    .stat { background: rgba(255,240,244,.8); border: 1px solid rgba(255,168,190,.5); border-radius: 16px; padding: 10px 6px; text-align: center; }
+    .stat b { display: block; font-size: 22px; color: var(--sakura-deep); font-weight: 900; line-height: 1.1; }
+    .stat span { font-size: 12px; color: var(--cocoa-light); font-weight: 700; }
+    .magic-circle { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; color: rgba(255,168,190,.18); pointer-events: none; animation: spin 28s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .badge {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--sakura-light); border: 1px solid var(--sakura); color: var(--sakura-deep);
       font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
     }
-    .hero h1 { margin: 12px 0 4px; font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: -.01em; line-height: 1.2; position: relative; }
+    .site-title { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 23px; font-weight: 700; line-height: 1.3; color: var(--sakura-deep); letter-spacing: .08em; }
+    .site-en { font-size: 12px; font-weight: 500; letter-spacing: .12em; color: var(--sakura-medium); padding-left: 12px; border-left: 1px solid #FFD1DE; color: var(--muted); }
+    .hero h1.old { margin: 12px 0 4px; font-size: clamp(26px, 6vw, 40px); font-weight: 900; letter-spacing: -.01em; line-height: 1.2; position: relative; }
     .hero h1 .hl { color: var(--sakura-deep); }
-    .hero .sub { margin: 14px 0 0; font-weight: 700; color: var(--sakura-medium); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: relative; }
-    .kao { font-size: 14px; white-space: nowrap; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; position: relative; }
-    .stat { background: rgba(255,240,244,.8); border: 1px solid rgba(255,168,190,.5); border-radius: 16px; padding: 10px 6px; text-align: center; }
-    .stat b { display: block; font-size: 22px; color: var(--sakura-deep); font-weight: 900; line-height: 1.1; }
-    .stat span { font-size: 12px; color: var(--cocoa-light); font-weight: 700; }
+    .hero .sub { margin: 0; font-weight: 500; color: var(--cocoa-light); font-size: 14px; letter-spacing: .02em; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: relative; }
+    .kao { font-size: 14px; white-space: nowrap; color: var(--sakura-medium); }
+    .sub-key { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--sakura-medium); padding: 1px 10px; border-radius: 999px; margin: 0 2px; vertical-align: 1px; }
+    .hero-stat { position: relative; flex-shrink: 0; display: flex; align-items: baseline; gap: 8px; padding-left: 24px; border-left: 1px dashed #FFD1DE; }
+    .hero-stat b { font-size: 34px; font-weight: 700; line-height: 1; color: var(--sakura-deep); letter-spacing: -.02em; }
+    .hero-stat .lbl { display: flex; flex-direction: column; gap: 2px; font-size: 13px; font-weight: 500; color: var(--cocoa-light); line-height: 1.3; }
+    .hero-stat .lbl small { font-size: 12px; color: var(--muted); font-weight: 500; }
 
     /* ===== 搜尋列（黏在上方） ===== */
     .search-zone {
       position: sticky; top: 0; z-index: 30; margin: 18px -16px 0; padding: 12px 16px 10px;
-      background: linear-gradient(180deg, rgba(255,244,247,.97) 75%, rgba(255,244,247,0));
+      background: transparent; transition: background .25s, box-shadow .25s;
+    }
+    .search-zone.stuck {
+      background: rgba(255,244,247,.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px -14px rgba(232,90,127,.45); border-radius: 0 0 20px 20px;
     }
     .search-row { display: flex; gap: 10px; align-items: stretch; }
     .search-box {
@@ -214,8 +267,8 @@
     .stars .off { color: #FFDCE6; }
     .stars button { border: 0; background: none; padding: 2px 1px; font: inherit; font-size: 16px; cursor: pointer; line-height: 1; transition: transform .15s; }
     .stars button:hover { transform: scale(1.3); }
-    .src-tag { font-size: 12px; font-weight: 700; color: #9B6BD6; background: #F7F0FF; border: 1px solid #E4D2FA; padding: 1px 9px; border-radius: 999px; overflow-wrap: anywhere; }
-    .cat-tag.practice { background: #F3EAFF; color: #9B6BD6; border-color: #DCC6F7; }
+    .src-tag { font-size: 12px; font-weight: 700; color: #D9735B; background: #FFF3EC; border: 1px solid #FFD9C8; padding: 1px 9px; border-radius: 999px; overflow-wrap: anywhere; }
+    .cat-tag.practice { background: #FFF3EC; color: #D9735B; border-color: #FFD9C8; }
     mark { background: linear-gradient(transparent 45%, #FFD1DF 45%); color: inherit; padding: 0 1px; border-radius: 3px; }
     .song-btns { display: flex; gap: 6px; flex-shrink: 0; }
     .copy-btn {
@@ -224,8 +277,8 @@
     }
     .copy-btn:hover { background: var(--sakura-deep); transform: translateY(-1px); }
     .copy-btn.done {
-      background: linear-gradient(135deg, #FFB3D1 0%, #C9A0FF 100%);
-      box-shadow: 0 0 0 3px rgba(201,160,255,.25), 0 4px 12px rgba(201,160,255,.45);
+      background: linear-gradient(135deg, #FF9DBB 0%, #FFC2D4 100%);
+      box-shadow: 0 0 0 3px rgba(232,90,127,.25), 0 4px 12px rgba(232,90,127,.45);
       animation: copied-pop .4s cubic-bezier(.34,1.56,.64,1);
     }
     @keyframes copied-pop { 0% { transform: scale(.85); } 100% { transform: scale(1); } }
@@ -269,14 +322,14 @@
     /* Toast */
     .toast {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 9999;
-      background: linear-gradient(135deg, #FF8FB1 0%, #C9A0FF 100%); color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 14px;
-      border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 18px rgba(201,120,220,.35); max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      background: linear-gradient(135deg, #FF7FA6 0%, #FFA8C2 100%); color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 14px;
+      border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 18px rgba(232,90,127,.35); max-width: 90vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       animation: toast 2s ease forwards; pointer-events: none;
     }
     @keyframes toast { 0% { opacity: 0; transform: translate(-50%, -16px); } 12%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -8px); } }
 
     /* 複製時的星星特效 */
-    .spark { position: fixed; z-index: 9998; pointer-events: none; width: var(--s); height: var(--s); background: var(--c); border-radius: 50%; box-shadow: 0 0 6px #fff;
+    .spark { position: fixed; z-index: 9998; pointer-events: none; width: var(--s); height: var(--s); background: var(--c); clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); filter: drop-shadow(0 0 3px #fff);
       animation: spark .8s cubic-bezier(.15,.7,.35,1) forwards; }
     @keyframes spark { 0% { transform: translate(-50%,-50%) scale(.3); opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(160deg); opacity: 0; } }
 
@@ -289,7 +342,7 @@
     .modal .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .2em; color: var(--sakura-deep); position: relative; }
     .modal .pick-name { font-size: 26px; font-weight: 900; margin: 12px 0 4px; overflow-wrap: anywhere; position: relative; }
     .modal .pick-artist { color: var(--cocoa-light); font-weight: 700; position: relative; }
-    .modal .pick-source { color: #9B6BD6; font-weight: 700; font-size: 14px; margin-top: 4px; position: relative; }
+    .modal .pick-source { color: #D9735B; font-weight: 700; font-size: 14px; margin-top: 4px; position: relative; }
     .modal .pick-source:empty { display: none; }
     .modal .pick-stars { margin-top: 8px; position: relative; }
     .modal .pick-stars .stars { font-size: 20px; }
@@ -325,12 +378,14 @@
     @media (max-width: 640px) {
       .wrap { padding-top: 14px; }
       .logo-link img { height: 68px; }
+      .logo-link { min-height: 68px; }
+      .brand { gap: 10px; }
+      .brand-name { font-size: 16px; padding-left: 10px; letter-spacing: .06em; }
       .home-btn, .support-btn { font-size: 12px; padding: 8px 12px; }
-      .support-card { flex-wrap: wrap; padding: 16px; gap: 12px; }
       .support-heart { width: 36px; height: 36px; }
-      .support-go { width: 100%; text-align: center; }
       .hero { padding: 20px 18px 18px; }
       .magic-circle { width: 220px; height: 220px; right: -70px; top: -70px; }
+      .site-title { font-size: 21px; }
       .stats { gap: 6px; }
       .stat { padding: 8px 2px; }
       .stat b { font-size: 18px; }
@@ -349,18 +404,73 @@
       .top-links a { flex: 1; justify-content: center; padding: 9px 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .magic-circle, .spark, .support-heart, .support-btn::before { animation: none !important; }
+      .magic-circle, .spark, .support-heart, .support-btn::before, .loader-circle, .loader-text span, .loader-glow, .loader-core, .ld-spark, .ld-float { animation: none !important; }
+      .loader-bar i { width: 100%; }
       html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
-
+<!-- 加載畫面：每次都會出現至少 1.8 秒，Logo 準備好之後淡出 -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-stage" id="loader-stage">
+    <div class="loader-glow"></div>
+    <svg class="loader-circle" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="4" stroke-dasharray="10 7"></circle>
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="3"></circle>
+      <polygon points="100,15 173,142 27,142" stroke="currentColor" stroke-width="3"></polygon>
+      <polygon points="100,185 173,58 27,58" stroke="currentColor" stroke-width="3"></polygon>
+    </svg>
+    <svg class="loader-circle inner" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="6" stroke-dasharray="4 12"></circle>
+      <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="5"></circle>
+    </svg>
+    <div class="loader-core"></div>
+  </div>
+  <div class="loader-text"><span>魔</span><span>法</span><span>加</span><span>載</span><span>中</span></div>
+  <div class="loader-bar"><i></i></div>
+</div>
 <div class="wrap">
   <div class="top-bar">
+    <div class="brand">
     <a class="logo-link" href="https://vtuber.ribimahou.com/" target="_blank" rel="noopener" title="回到莉比醬官網">
-      <img src="https://github.com/yazawaribii-code/RibiPortfolio/blob/main/portfolio/Ribi/Ribi-logo.gif?raw=true" alt="魔法少女莉比醬" onerror="this.outerHTML='&lt;span class=&quot;logo-fallback&quot;&gt;Ribi Music&lt;/span&gt;'">
+      <img src="Ribi-logo.webp" alt="魔法少女莉比醬" fetchpriority="high" decoding="async" id="site-logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://raw.githubusercontent.com/yazawaribii-code/RibiPortfolio/main/portfolio/Ribi/Ribi-logo.gif';}else{this.outerHTML='&lt;span class=&quot;logo-fallback&quot;&gt;Ribi Music&lt;/span&gt;';}">
     </a>
+    </div>
+    <script>
+      (function () {
+        var MIN = 1800, MAX = 4500;   // 加載畫面最少 / 最多顯示幾毫秒
+        var logo = document.getElementById('site-logo'), loader = document.getElementById('loader');
+        if (!loader) return;
+        // 魔法陣周圍閃爍的星星
+        var stage = document.getElementById('loader-stage'), colors = ['#FF8FB1', '#FFD45C', '#FFFFFF', '#FFC9D8', '#FF6F9C'];
+        for (var i = 0; i < 5; i++) {
+          var sp = document.createElement('span'), a = i / 5 * Math.PI * 2 - Math.PI / 2, r = 64 + Math.random() * 14;
+          sp.className = 'ld-spark';
+          sp.style.cssText = 'left:' + (75 + Math.cos(a) * r) + 'px;top:' + (75 + Math.sin(a) * r) + 'px;--s:' + (8 + Math.random() * 8) + 'px;--c:' + colors[i % 5] + ';--d:' + (2.2 + Math.random()) + 's;--dl:' + (-Math.random() * 2) + 's';
+          stage.appendChild(sp);
+        }
+        // 從下面飄上來的愛心、星星、小圓點
+        var kinds = ['heart', 'star', 'star5'];
+        for (var j = 0; j < 6; j++) {
+          var f = document.createElement('span');
+          f.className = 'ld-float ' + kinds[j % 3];
+          f.style.cssText = 'left:' + (8 + j * 16 + Math.random() * 8) + '%;--s:' + (9 + Math.random() * 6) + 'px;--c:' + colors[j % 5 === 2 ? 0 : j % 5] + ';--d:' + (6 + Math.random() * 3) + 's;--dl:' + (-Math.random() * 6) + 's;--dx:' + ((Math.random() - .5) * 40) + 'px';
+          loader.appendChild(f);
+        }
+        var start = Date.now(), ready = false, done = false;
+        function hide() {
+          if (done) return; done = true;
+          loader.classList.add('hide');
+          setTimeout(function () { loader.remove(); }, 900);
+        }
+        function tryHide() { if (ready) setTimeout(hide, Math.max(0, MIN - (Date.now() - start))); }
+        function onReady() { if (ready) return; ready = true; tryHide(); }
+        if (!logo || (logo.complete && logo.naturalWidth)) onReady();
+        else { logo.addEventListener('load', onReady); }
+        setTimeout(hide, MAX);
+      })();
+    </script>
     <div class="top-links">
       <a class="home-btn" href="https://vtuber.ribimahou.com/" target="_blank" rel="noopener">官方網站</a>
       <a class="support-btn" href="https://nekolive.net/RibiMahou" target="_blank" rel="noopener">贊助莉比</a>
@@ -374,9 +484,10 @@
       <polygon points="100,15 173,142 27,142" stroke="currentColor" stroke-width="1.5"></polygon>
       <polygon points="100,185 173,58 27,58" stroke="currentColor" stroke-width="1.5"></polygon>
     </svg>
-    <span class="badge">糰子點歌屋 • Ribi Music</span>
-    <p class="sub">找到想聽的歌，按「複製」貼到聊天室點歌囉 <span class="kao">٩(*' ' *)✨</span></p>
-    <div class="stats" id="stats"></div>
+    <div class="hero-main">
+      <p class="sub"><span>按下 <b class="sub-key">複製</b> 就可以貼到聊天室點歌</span> <span class="kao">٩(*' ' *)✨</span></p>
+      <div class="stats" id="stats"></div>
+    </div>
   </section>
 
   <div class="search-zone">
@@ -384,7 +495,6 @@
       <label class="search-box" id="search-box">
         <svg class="wand" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
         <input id="search" type="search" placeholder="搜尋歌名、歌手或動畫…" autocomplete="off" enterkeyhint="search" aria-label="搜尋歌曲">
-        <span class="kbd">/</span>
         <button class="clear-btn" id="clear-btn" type="button" aria-label="清除搜尋">✕</button>
       </label>
       <button class="random-btn" id="random-btn" type="button" title="從目前清單隨機抽一首">隨機抽歌</button>
@@ -416,7 +526,7 @@
   </div>
   <nav class="pager" id="pager" aria-label="換頁"></nav>
 
-  <a class="support-card kawaii-card" href="https://nekolive.net/RibiMahou" target="_blank" rel="noopener">
+  <a class="support-card" href="https://nekolive.net/RibiMahou" target="_blank" rel="noopener">
     <svg class="support-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.9 5 6.4 5c2.1 0 3.4 1.1 4.1 2.3h3c.7-1.2 2-2.3 4.1-2.3 3.5 0 5.5 3.7 4 6.9C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>
     <div class="support-text">
       <div class="support-title">喜歡莉比的歌聲嗎？</div>
@@ -779,12 +889,12 @@ function showToast(msg) {
 
 function sparkle(x, y) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#FF85A4', '#FFB3C6', '#E85A7F', '#FFD166', '#C9A0FF'];
-  for (let k = 0; k < 9; k++) {
+  const colors = ['#FF85A4', '#FFB3C6', '#E85A7F', '#FFD166', '#FFB8CF'];
+  for (let k = 0; k < 5; k++) {
     const s = document.createElement('span');
     const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 45;
     s.className = 'spark';
-    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist}px;--c:${colors[k % colors.length]};--s:${5 + Math.random() * 5}px`;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(ang) * dist}px;--dy:${Math.sin(ang) * dist}px;--c:${colors[k % colors.length]};--s:${9 + Math.random() * 8}px`;
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 850);
   }
@@ -856,6 +966,11 @@ $('song-list').addEventListener('click', e => {
   if (t.dataset.del !== undefined) return deleteSong(+t.dataset.del);
   if (t.dataset.edit !== undefined) return startEdit(+t.dataset.edit);
 });
+
+const searchZone = document.querySelector('.search-zone');
+const stuckSentinel = document.createElement('div');
+searchZone.before(stuckSentinel);
+new IntersectionObserver(([en]) => searchZone.classList.toggle('stuck', !en.isIntersecting)).observe(stuckSentinel);
 
 const btt = $('back-to-top');
 addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 500), { passive: true });
