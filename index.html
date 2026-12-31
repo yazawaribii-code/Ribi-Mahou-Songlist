@@ -49,6 +49,16 @@
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
       overflow-x: hidden; -webkit-tap-highlight-color: transparent;
     }
+    /* ---------- 頁面右側滑桿（跟整理連結網站同款） ---------- */
+    html::-webkit-scrollbar { width: 10px; }
+    html::-webkit-scrollbar-track { background: #fff0f4; }
+    html::-webkit-scrollbar-thumb { background: #ffa8be; border: 2px solid #fff0f4; border-radius: 99px; }
+    html::-webkit-scrollbar-thumb:hover, html::-webkit-scrollbar-thumb:active { background-color: #ff7aa0; }   /* 滑鼠移上去、按住時 */
+    /* Firefox */
+    @supports not selector(::-webkit-scrollbar) {
+        html { scrollbar-width: thin; scrollbar-color: #ffa8be #fff0f4; }
+    }
+
     /* 夢幻背景（跟官網同款） */
     body::before, body::after { content: ''; position: fixed; top: 0; left: 0; right: 0; height: calc(100vh + 160px); height: calc(100lvh + 160px); z-index: -1; pointer-events: none; }
     body::before {
